@@ -12,6 +12,7 @@
 <link rel="canonical" href="https://ettouktio.github.io/">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -607,6 +608,9 @@ h2{font-size:clamp(1.75rem,3.8vw,2.75rem);line-height:1.25;font-weight:700;lette
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
   }
 })();
 </script>
