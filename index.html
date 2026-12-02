@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسامة التكتي — مطوّر ويب وصانع منتجات رقمية</title>
+<meta name="description" content="مطوّر ويب وصانع منتجات رقمية. أبني أدوات عربية خفيفة تعمل في المتصفح دون خادم: مركز اليومية ومساحة العمل الرقمية.">
+<meta name="author" content="Oussama Ettoukti">
+<meta name="theme-color" content="#0f1419">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ettouktio.github.io/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oussama Ettoukti">
+<meta property="og:title" content="اسامة التكتي — مطوّر ويب وصانع منتجات رقمية">
+<meta property="og:description" content="أبني أنظمة ويب هادئة وسريعة تعمل دون اتصال — أدوات عربية للعبادة والإنتاجية والمنتجات الرقمية.">
+<meta property="og:url" content="https://ettouktio.github.io/">
+<meta property="og:image" content="https://ettouktio.github.io/assets/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oussama Ettoukti — Web Developer & Digital Product Maker">
+<meta property="og:locale" content="ar_MA">
+<meta property="og:locale:alternate" content="en_US">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="اسامة التكتي — مطوّر ويب وصانع منتجات رقمية">
+<meta name="twitter:description" content="أدوات ويب عربية تعمل دون اتصال: مركز اليومية ومساحة العمل الرقمية.">
+<meta name="twitter:image" content="https://ettouktio.github.io/assets/icons/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Oussama Ettoukti",
+  "alternateName": "اسامة التكتي",
+  "url": "https://ettouktio.github.io/",
+  "image": "https://ettouktio.github.io/assets/icons/icon-512.png",
+  "jobTitle": "Web Developer & Digital Product Maker",
+  "email": "mailto:ettouktio@gmail.com",
+  "sameAs": [
+    "https://github.com/ettouktio",
+    "https://ettouktio.github.io/oussama-daily-command-center/",
+    "https://ettouktio.github.io/digital-product-workspace/"
+  ],
+  "knowsAbout": ["Web Development", "Progressive Web Apps", "Digital Products", "Productivity Systems"]
+}
+</script>
+
+<script>document.documentElement.classList.add('js');</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f1419;
+  --bg-soft:#121a21;
+  --card:#151e26;
+  --card-2:#101820;
+  --line:#24313d;
+  --line-soft:#1c2833;
+  --teal:#4a9a8e;
+  --teal-bright:#5dc9b8;
+  --teal-soft:rgba(93,201,184,.12);
+  --text:#e8edf2;
+  --silver:#a8b2c1;
+  --muted:#7d8a9c;
+  --max:1160px;
+  --radius:20px;
+  --font:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Space Grotesk',ui-monospace,SFMono-Regular,monospace;
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 88% -8%,rgba(74,154,142,.16),transparent 62%),
+    radial-gradient(760px 480px at -8% 34%,rgba(61,125,115,.12),transparent 60%),
+    radial-gradient(900px 600px at 50% 110%,rgba(93,201,184,.07),transparent 62%);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 72%);
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 72%);
+}
+::selection{background:rgba(93,201,184,.28);color:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--teal-bright);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;top:-60px;inset-inline-start:16px;z-index:100;background:var(--teal-bright);color:#08120f;padding:10px 18px;border-radius:10px;font-weight:700;transition:top .2s}
+.skip:focus{top:14px}
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+
+/* ---------- Header ---------- */
+.site-head{position:fixed;top:0;inset-inline:0;z-index:50;transition:background .25s,border-color .25s,box-shadow .25s;border-bottom:1px solid transparent}
+.site-head.scrolled{background:rgba(15,20,25,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line-soft);box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-tile{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--teal-bright),#3d7d73);display:grid;place-items:center;position:relative;flex:0 0 auto;box-shadow:0 6px 18px rgba(74,154,142,.3)}
+.brand-tile::after{content:"";position:absolute;inset:5px;border-radius:7px;background:var(--bg)}
+.brand-tile svg{position:relative;z-index:1;width:19px;height:19px;color:var(--teal-bright)}
+.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-text strong{font-size:1rem;font-weight:700;letter-spacing:.2px}
+.brand-text small{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:6px}
+.nav a{padding:9px 14px;border-radius:9px;font-size:.95rem;color:var(--silver);font-weight:500;transition:color .2s,background .2s}
+.nav a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav .nav-cta{margin-inline-start:8px;background:linear-gradient(180deg,var(--teal-bright),var(--teal));color:#08120f;font-weight:700;padding:10px 20px;box-shadow:0 6px 18px rgba(74,154,142,.24)}
+.nav .nav-cta:hover{filter:brightness(1.07);color:#08120f;transform:translateY(-1px)}
+.menu-btn{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer}
+.menu-btn svg{width:20px;height:20px;margin-inline:auto}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:150px 0 80px;min-height:92vh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border:1px solid rgba(93,201,184,.28);background:rgba(93,201,184,.07);border-radius:999px;font-size:.82rem;font-weight:500;color:var(--teal-bright);margin-bottom:26px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--teal-bright);box-shadow:0 0 0 0 rgba(93,201,184,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(93,201,184,.5)}70%{box-shadow:0 0 0 9px rgba(93,201,184,0)}100%{box-shadow:0 0 0 0 rgba(93,201,184,0)}}
+h1{font-size:clamp(2.2rem,5.2vw,4rem);line-height:1.18;font-weight:800;letter-spacing:-.5px;margin-bottom:22px}
+.grad{background:linear-gradient(100deg,var(--teal-bright) 10%,#9fe8dc 55%,var(--teal) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1rem,1.7vw,1.16rem);color:var(--silver);max-width:54ch;font-weight:300;margin-bottom:34px}
+.lead b{color:var(--text);font-weight:500}
+.hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-bottom:42px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 24px;border-radius:11px;font-weight:700;font-size:.96rem;transition:transform .2s,filter .2s,border-color .2s,background .2s;border:1px solid transparent}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:linear-gradient(180deg,var(--teal-bright),var(--teal));color:#08120f;box-shadow:0 10px 26px rgba(74,154,142,.26)}
+.btn-primary:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line);background:rgba(255,255,255,.03);color:var(--text)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-bright);transform:translateY(-2px)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:26px;padding-top:26px;border-top:1px solid var(--line-soft);list-style:none}
+.hero-facts li{display:flex;align-items:center;gap:8px;font-size:.86rem;color:var(--muted)}
+.hero-facts svg{width:16px;height:16px;color:var(--teal);flex:0 0 auto}
+.hero-visual{position:relative;min-height:430px;display:flex;align-items:center;justify-content:center}
+.glow{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(74,154,142,.28),transparent 65%);filter:blur(20px)}
+.shot{position:absolute;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow)}
+.shot img{width:100%;height:auto;display:block}
+.shot-a{width:min(88%,460px);top:6px;inset-inline-start:0;transform:rotate(-4deg);z-index:1}
+.shot-b{width:min(72%,360px);bottom:0;inset-inline-end:0;transform:rotate(3deg);z-index:2}
+.shot-a:hover{z-index:3}
+.chip{position:absolute;z-index:4;font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.08em;color:var(--teal-bright);background:rgba(15,20,25,.9);border:1px solid rgba(93,201,184,.35);padding:7px 13px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.35);backdrop-filter:blur(8px)}
+.chip-a{top:-12px;inset-inline-end:6%}
+.chip-b{bottom:-10px;inset-inline-start:-6px}
+
+/* ---------- Sections ---------- */
+.section{padding:92px 0;position:relative}
+.section-head{max-width:680px;margin-bottom:48px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--teal-bright),transparent)}
+h2{font-size:clamp(1.62rem,3.4vw,2.4rem);line-height:1.3;font-weight:700;letter-spacing:-.3px}
+.section-head p{color:var(--silver);margin-top:14px;font-size:1rem}
+
+/* ---------- Projects ---------- */
+.project{display:grid;grid-template-columns:1.02fr .98fr;background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.28);transition:border-color .3s,transform .3s,box-shadow .3s}
+.project + .project{margin-top:30px}
+.project:hover{border-color:rgba(93,201,184,.45);transform:translateY(-4px);box-shadow:0 28px 70px rgba(0,0,0,.4)}
+.project-media{position:relative;min-height:100%;background:linear-gradient(135deg,#16232b,#101820);display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
+.project-media::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(74,154,142,.25),transparent 68%)}
+.project-media img{position:relative;width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 42px rgba(0,0,0,.45);transition:transform .4s}
+.project:hover .project-media img{transform:scale(1.025)}
+.project-body{padding:36px 38px;display:flex;flex-direction:column;align-items:flex-start}
+.project-kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-bright);margin-bottom:10px}
+.project h3{font-size:1.42rem;line-height:1.4;margin-bottom:6px}
+.project h3 span{display:block;font-family:var(--mono);font-size:.76rem;font-weight:500;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.project p{color:var(--silver);font-size:.95rem;margin:14px 0 18px}
+.feat{list-style:none;display:grid;gap:8px;margin-bottom:20px}
+.feat li{position:relative;padding-inline-start:22px;font-size:.88rem;color:var(--silver)}
+.feat li::before{content:"✓";position:absolute;inset-inline-start:0;top:-1px;color:var(--teal-bright);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px}
+.tags span{font-family:var(--mono);font-size:.68rem;padding:5px 10px;border-radius:6px;background:rgba(93,201,184,.08);border:1px solid rgba(93,201,184,.18);color:#9fd8cd}
+.project-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.project-links .btn{padding:10px 18px;font-size:.86rem}
+.project-rev .project-media{order:2}
+.project-rev .project-body{order:1}
+
+/* ---------- Values ---------- */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.value{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:16px;padding:30px 26px;transition:border-color .25s,transform .25s}
+.value:hover{border-color:rgba(93,201,184,.4);transform:translateY(-3px)}
+.value-icon{width:46px;height:46px;border-radius:12px;background:rgba(93,201,184,.09);border:1px solid rgba(93,201,184,.2);display:grid;place-items:center;margin-bottom:18px}
+.value-icon svg{width:22px;height:22px;color:var(--teal-bright)}
+.value h3{font-size:1.06rem;margin-bottom:9px}
+.value p{font-size:.9rem;color:var(--muted)}
+
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.about p{color:var(--silver);margin-top:16px;font-size:.98rem}
+.about p strong{color:var(--text);font-weight:500}
+.about-cards{display:grid;gap:12px}
+.about-card{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.025);border:1px solid var(--line-soft);border-radius:13px;padding:17px 18px}
+.about-card svg{width:19px;height:19px;color:var(--teal-bright);flex:0 0 auto;margin-top:4px}
+.about-card h4{font-size:.94rem;margin-bottom:3px}
+.about-card p{font-size:.82rem;color:var(--muted);margin:0}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.skills span{font-size:.8rem;color:var(--silver);border:1px solid var(--line);background:rgba(255,255,255,.03);padding:6px 12px;border-radius:7px}
+
+/* ---------- Contact ---------- */
+.contact{position:relative;overflow:hidden;border:1px solid rgba(93,201,184,.25);border-radius:26px;background:linear-gradient(135deg,#12222a,#101820 55%);padding:58px 48px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.contact::before,.contact::after{content:"";position:absolute;border-radius:50%;filter:blur(10px);pointer-events:none}
+.contact::before{width:340px;height:340px;background:radial-gradient(circle,rgba(93,201,184,.2),transparent 66%);top:-160px;inset-inline-end:-90px}
+.contact::after{width:300px;height:300px;background:radial-gradient(circle,rgba(74,154,142,.16),transparent 66%);bottom:-170px;inset-inline-start:-80px}
+.contact h2{position:relative;font-size:clamp(1.6rem,3.6vw,2.3rem);margin-bottom:14px}
+.contact p{position:relative;color:var(--silver);max-width:56ch;margin:0 auto 30px;font-size:.98rem}
+.contact-actions{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+
+/* ---------- Footer ---------- */
+.site-foot{border-top:1px solid var(--line-soft);padding:34px 0;margin-top:20px}
+.foot-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.foot-brand{display:flex;align-items:center;gap:10px;font-size:.86rem;color:var(--muted)}
+.foot-brand .brand-tile{width:30px;height:30px;border-radius:8px}
+.foot-brand .brand-tile::after{inset:4px;border-radius:5px}
+.foot-brand .brand-tile svg{width:14px;height:14px}
+.foot-links{display:flex;gap:18px;font-size:.82rem;color:var(--muted)}
+.foot-links a:hover{color:var(--teal-bright)}
+.copy{font-size:.78rem;color:#5a6a7a}
+
+/* ---------- Reveal ---------- */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal.d1{transition-delay:.08s}
+.js .reveal.d2{transition-delay:.16s}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .hero{padding-top:128px;min-height:auto}
+  .hero-grid{grid-template-columns:1fr;gap:54px}
+  .hero-visual{min-height:360px;margin-top:4px}
+  .shot-a{transform:rotate(-3deg);width:88%}
+  .shot-b{transform:rotate(3deg);width:72%}
+  .about{grid-template-columns:1fr;gap:38px}
+  .values{grid-template-columns:1fr;gap:14px}
+  .project{grid-template-columns:1fr}
+  .project-rev .project-media{order:1}
+  .project-rev .project-body{order:2}
+  .project-media{min-height:240px;padding:22px}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 32px)}
+  .head-inner{height:68px}
+  .menu-btn{display:grid;place-items:center}
+  .nav{position:absolute;top:68px;inset-inline:0;flex-direction:column;align-items:stretch;gap:4px;background:rgba(15,20,25,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px 18px 20px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:.22s}
+  .nav.open{transform:none;opacity:1;visibility:visible}
+  .nav a{padding:12px 14px}
+  .nav .nav-cta{margin:8px 0 0;text-align:center;justify-content:center;display:flex}
+  .hero{padding:112px 0 56px}
+  .hero-visual{min-height:280px}
+  .shot-a{width:88%;transform:rotate(-3deg)}
+  .shot-b{width:68%;transform:rotate(3deg)}
+  .chip-a{top:-10px}
+  .chip-b{bottom:-8px}
+  .chip-c{display:none}
+  .hero-facts{gap:14px 20px}
+  .section{padding:68px 0}
+  .project-body{padding:26px 22px}
+  .project h3{font-size:1.24rem}
+  .contact{padding:40px 22px;border-radius:20px}
+  .foot-inner{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">تجاوز إلى المحتوى</a>
+
+<header class="site-head" id="siteHead">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top" aria-label="اسامة التكتي — الرئيسية">
+      <span class="brand-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>اسامة التكتي</strong>
+        <small>Oussama Ettoukti</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
+      <a href="#work">الأعمال</a>
+      <a href="#values">المنهجية</a>
+      <a href="#about">عنّي</a>
+      <a class="nav-cta" href="#contact">تواصل معي</a>
+    </nav>
+
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="فتح القائمة">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="status"><i aria-hidden="true"></i> متاح لمشاريع جديدة</span>
+        <h1>أبني <span class="grad">أنظمة ويب هادئة</span><br>تعمل دون اتصال</h1>
+        <p class="lead">
+          مطوّر ويب وصانع منتجات رقمية. أحوّل الأفكار اليومية إلى
+          <b>أدوات عربية بسيطة وسريعة</b> تعمل في المتصفح — دون حسابات، ودون تتبّع،
+          وبياناتك تبقى على جهازك.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">
+            استكشف أعمالي
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="mailto:ettouktio@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            راسلني
+          </a>
+        </div>
+        <ul class="hero-facts">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> تطبيقان مباشران</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> يعمل دون اتصال (PWA)</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> خصوصية كاملة</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="glow"></div>
+        <figure class="shot shot-a">
+          <img src="https://raw.githubusercontent.com/ettouktio/oussama-daily-command-center/main/assets/icons/og-image.png" alt="" width="1200" height="630" fetchpriority="high">
+        </figure>
+        <figure class="shot shot-b">
+          <img src="https://raw.githubusercontent.com/ettouktio/digital-product-workspace/main/assets/icons/og-image.png" alt="" width="1200" height="630" loading="lazy">
+        </figure>
+        <span class="chip chip-a">PWA</span>
+        <span class="chip chip-b">Offline-first</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected Work</span>
+        <h2>أعمال مختارة</h2>
+        <p>منتجان مبنيّان بالكامل من الفكرة إلى الإطلاق — تصميم، تطوير، توثيق، ونشر.</p>
+      </div>
+
+      <article class="project reveal">
+        <div class="project-media">
+          <img src="https://raw.githubusercontent.com/ettouktio/oussama-daily-command-center/main/assets/icons/og-image.png" alt="لقطة من تطبيق مركز اليومية" width="1200" height="630" loading="lazy">
+        </div>
+        <div class="project-body">
+          <span class="project-kicker">Productivity · PWA</span>
+          <h3>مركز اليومية <span>Daily Command Center</span></h3>
+          <p>لوحة قيادة يومية تجمع العبادات والعادات والمهام والتركيز والأهداف في مكان واحد، مع مراجعة يومية وأسبوعية وإحصاءات.</p>
+          <ul class="feat">
+            <li>مصفوفة أيزنهاور، بومودورو، وأهداف 90 يوماً</li>
+            <li>نتيجة يومية مركّبة وسلاسل استمرار</li>
+            <li>تصدير واستيراد البيانات — دون خادم</li>
+          </ul>
+          <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>LocalStorage</span></div>
+          <div class="project-links">
+            <a class="btn btn-primary" href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener">
+              عرض مباشر
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ettouktio/oussama-daily-command-center" target="_blank" rel="noopener">الكود</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project project-rev reveal">
+        <div class="project-media">
+          <img src="https://raw.githubusercontent.com/ettouktio/digital-product-workspace/main/assets/icons/og-image.png" alt="لقطة من تطبيق مساحة العمل الرقمية" width="1200" height="630" loading="lazy">
+        </div>
+        <div class="project-body">
+          <span class="project-kicker">Business · PWA</span>
+          <h3>مساحة العمل الرقمية <span>Digital Product Workspace</span></h3>
+          <p>مسار متكامل لصانع المنتجات الرقمية: من استكشاف الفكرة وتقييمها إلى بناء المنتج وتسويقه ومتابعة أول مبيعاته.</p>
+          <ul class="feat">
+            <li>32 فكرة منتج + أداة تقييم من 25 نقطة</li>
+            <li>13 نموذجاً جاهزاً وخطة تسويق 90 يوماً</li>
+            <li>متابعة المؤشرات وقائمة إطلاق نهائية</li>
+          </ul>
+          <div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PWA</span></div>
+          <div class="project-links">
+            <a class="btn btn-primary" href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener">
+              عرض مباشر
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ettouktio/digital-product-workspace" target="_blank" rel="noopener">الكود</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section" id="values">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How I Build</span>
+        <h2>المنهجية قبل الأدوات</h2>
+        <p>كل ما أبنيه يخضع لثلاثة مبادئ بسيطة تحكم القرارات التصميمية والتقنية.</p>
+      </div>
+      <div class="values">
+        <div class="value reveal">
+          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div>
+          <h3>الأنظمة قبل الحماس</h3>
+          <p>الانتظام أهم من الشدة. أبني أدوات تجعل الفعل الصحيح هو الفعل الأسهل، كل يوم.</p>
+        </div>
+        <div class="value reveal d1">
+          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>الخصوصية أولاً</h3>
+          <p>لا حسابات، لا تتبّع، ولا خادم. بياناتك تُحفظ في متصفحك، وتصدّرها متى شئت.</p>
+        </div>
+        <div class="value reveal d2">
+          <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h3>البساطة الهندسية</h3>
+          <p>صفحة واحدة، بلا أطر عمل ثقيلة. سرعة عالية، كود مقروء، ووصولية من اليوم الأول.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="reveal">
+        <span class="eyebrow">About</span>
+        <h2>أهلاً، أنا اسامة.</h2>
+        <p>
+          مطوّر ويب مهتم بتقاطع <strong>البرمجة</strong> مع <strong>الإنتاجية والعبادة</strong>.
+          بدأت بأدوات أحتاجها بنفسي، ثم أصبحت أبنيها للجميع: واجهات عربية أنيقة،
+          منطق واضح، وتجربة تعمل حتى بلا إنترنت.
+        </p>
+        <p>
+          أؤمن أن أفضل منتج هو الذي يختفي خلف هدف المستخدم. لذلك أركّز على
+          <strong>أقل عدد من الخطوات</strong>، و<strong>أوضح واجهة</strong>، و<strong>أسرع تحميل</strong>.
+        </p>
+        <div class="skills" aria-label="المهارات">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript (ES2020)</span>
+          <span>PWA</span><span>LocalStorage</span><span>Git &amp; GitHub</span>
+          <span>GitHub Pages</span><span>UI Design</span><span>SEO</span>
+        </div>
+      </div>
+      <div class="about-cards reveal d1">
+        <div class="about-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+          <div><h4>تطوير واجهات</h4><p>واجهات RTL سريعة، متجاوبة، ومتاحة بلوحة المفاتيح.</p></div>
+        </div>
+        <div class="about-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+          <div><h4>تصميم منتجات</h4><p>من تدفّق الاستخدام إلى نظام تصميم متسق وقابل للتوسّع.</p></div>
+        </div>
+        <div class="about-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16v2H4z"/></svg>
+          <div><h4>نشر وتوثيق</h4><p>GitHub Pages، PWA، README احترافي، وفحص تلقائي عبر CI.</p></div>
+        </div>
+        <div class="about-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div><h4>عمل طويل الأمد</h4><p>أدوات صغيرة تُستخدم يومياً أفضل من مشاريع كبيرة تُنسى.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <div class="contact reveal">
+        <h2>لديك فكرة؟ لنحوّلها إلى نظام.</h2>
+        <p>مفتوح لمشاريع الويب، بناء المنتجات الرقمية، وتحسين الأدوات القائمة. أخبرني بما تحتاجه وسأعود إليك.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:ettouktio@gmail.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            ettouktio@gmail.com
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/ettouktio" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <span class="brand-tile" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </span>
+      <span>© <span id="year">2026</span> Oussama Ettoukti</span>
+    </div>
+    <nav class="foot-links" aria-label="روابط التذييل">
+      <a href="https://github.com/ettouktio" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:ettouktio@gmail.com">Email</a>
+      <a href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener">مركز اليومية</a>
+      <a href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener">مساحة العمل</a>
+    </nav>
+    <span class="copy">صُنع بعناية · Made with care</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var doc = document;
+  var head = doc.getElementById('siteHead');
+  var menuBtn = doc.getElementById('menuBtn');
+  var nav = doc.getElementById('nav');
+
+  function onScroll() {
+    if (window.scrollY > 10) head.classList.add('scrolled');
+    else head.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'إغلاق القائمة' : 'فتح القائمة');
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  var year = doc.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  var reveals = doc.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
