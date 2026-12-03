@@ -364,6 +364,13 @@ h1{margin-bottom:24px}
 .footer-links a:hover{color:var(--accent)}
 .footer-copy{font-size:.75rem;color:var(--muted);font-family:var(--font-display);letter-spacing:.05em;text-transform:uppercase}
 
+/* ===== Language Switcher ===== */
+.lang-switcher{display:flex;align-items:center;gap:4px;padding:4px;background:var(--bg-alt);border:2px solid var(--border);border-radius:6px}
+.lang-btn{padding:6px 12px;font-family:var(--font-display);font-weight:600;font-size:.6875rem;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-soft);background:transparent;border:none;border-radius:4px;cursor:pointer;transition:all .15s}
+.lang-btn:hover{color:var(--fg);background:var(--bg)}
+.lang-btn.active{color:var(--accent-invert);background:var(--accent)}
+.lang-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
 /* ===== Reveal ===== */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
@@ -427,6 +434,12 @@ h1{margin-bottom:24px}
       <a href="#about">عنّي</a>
       <a class="nav-cta" href="#contact">تواصل</a>
     </nav>
+
+    <div class="lang-switcher" id="langSwitcher" role="group" aria-label="اختيار اللغة">
+      <button class="lang-btn active" data-lang="ar" aria-pressed="true">AR</button>
+      <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
 
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="فتح القائمة">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -695,6 +708,26 @@ h1{margin-bottom:24px}
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
+  }
+var langSwitcher = doc.getElementById('langSwitcher');
+  if (langSwitcher) {
+    var langBtns = langSwitcher.querySelectorAll('.lang-btn');
+    var currentLang = localStorage.getItem('lang') || 'ar';
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      langBtns.forEach(function(btn) {
+        var isActive = btn.dataset.lang === lang;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+      });
+      document.documentElement.lang = lang;
+      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    }
+    setLang(currentLang);
+    langBtns.forEach(function(btn) {
+      btn.addEventListener('click', function() { setLang(this.dataset.lang); });
+    });
   }
 })();
 </script>
