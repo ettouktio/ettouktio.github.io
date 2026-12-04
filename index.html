@@ -6,7 +6,8 @@
 <title>اسامة التكتي — مطوّر ويب وصانع منتجات رقمية</title>
 <meta name="description" content="مطوّر ويب وصانع منتجات رقمية. أبني أدوات عربية خفيفة تعمل في المتصفح دون خادم: مركز اليومية ومساحة العمل الرقمية.">
 <meta name="author" content="Oussama Ettoukti">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1210" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ettouktio.github.io/">
@@ -58,388 +59,458 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
 <style>
-/* ===== EDITORIAL BRUTALIST THEME ===== */
+/* ===== Design tokens ===== */
 :root{
-  --bg:#ffffff;
-  --bg-alt:#fafafa;
-  --fg:#0a0a0a;
-  --fg-soft:#333333;
-  --muted:#666666;
-  --accent:#000000;
-  --accent-invert:#ffffff;
-  --accent-red:#e00;
-  --accent-blue:#0066ff;
-  --accent-green:#009933;
-  --border:#000000;
-  --border-soft:#e0e0e0;
-  --shadow:0 0 0 2px #000;
-  --shadow-soft:0 4px 0 0 #000;
-  --radius:0;
+  --bg:#f6f4ee;
+  --bg-soft:#efece3;
+  --surface:#fffdf9;
+  --surface-2:#f2efe7;
+  --ink:#17211d;
+  --ink-soft:#3d4a44;
+  --muted:#66716b;
+  --accent:#2f7d6d;
+  --accent-strong:#1f5f53;
+  --accent-soft:#e2efe9;
+  --on-accent:#ffffff;
+  --gold:#8a6426;
+  --gold-soft:#f4ecdc;
+  --line:#ded9cd;
+  --line-strong:#cbc4b4;
+  --header-bg:rgba(246,244,238,.84);
+  --contact-a:#174a41;
+  --contact-b:#2f7d6d;
+  --shadow-sm:0 1px 2px rgba(23,33,29,.05);
+  --shadow-md:0 14px 34px -18px rgba(23,33,29,.28);
+  --shadow-lg:0 30px 70px -34px rgba(23,33,29,.35);
+  --radius:22px;
+  --radius-md:16px;
+  --radius-sm:10px;
+  --max:1180px;
+  --header-h:76px;
   --font-ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --font-display:'Space Grotesk',system-ui,sans-serif;
   --font-ar:'Tajawal',system-ui,sans-serif;
-  --font-mono:'DM Sans',system-ui,sans-serif;
-  --max:1100px;
-  --header-h:72px;
+  --font-display:'Space Grotesk','Tajawal',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0a0a0a;
-    --bg-alt:#121212;
-    --fg:#f5f5f5;
-    --fg-soft:#cccccc;
-    --muted:#888888;
-    --accent:#ffffff;
-    --accent-invert:#000000;
-    --border:#ffffff;
-    --border-soft:#333333;
-    --shadow:0 0 0 2px #fff;
-    --shadow-soft:0 4px 0 0 #fff;
+    --bg:#0b1210;
+    --bg-soft:#0f1916;
+    --surface:#111d19;
+    --surface-2:#16231f;
+    --ink:#eef4f0;
+    --ink-soft:#c4d0c9;
+    --muted:#8c9b93;
+    --accent:#79c7b1;
+    --accent-strong:#a2dcc9;
+    --accent-soft:#18312a;
+    --on-accent:#07110d;
+    --gold:#d9b26d;
+    --gold-soft:#2a2418;
+    --line:#24332d;
+    --line-strong:#344740;
+    --header-bg:rgba(11,18,16,.84);
+    --shadow-sm:0 1px 2px rgba(0,0,0,.3);
+    --shadow-md:0 14px 34px -18px rgba(0,0,0,.7);
+    --shadow-lg:0 30px 70px -34px rgba(0,0,0,.8);
   }
 }
-*, *::before, *::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 20px)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*, *::before, *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 24px)}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 body{
-  font-family:var(--font-ui);
-  background:var(--bg);
-  color:var(--fg);
-  line-height:1.7;
+  font-family:var(--font-ui),var(--font-ar);
+  background:
+    radial-gradient(1100px 620px at 50% -12%,var(--accent-soft) 0%,transparent 62%),
+    radial-gradient(760px 460px at 100% 0%,var(--gold-soft) 0%,transparent 58%),
+    var(--bg);
+  color:var(--ink);
+  line-height:1.8;
   font-size:16px;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-
-/* Brutalist grid lines */
 body::before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.04;
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background-image:
-    linear-gradient(var(--border) 1px,transparent 1px),
-    linear-gradient(90deg,var(--border) 1px,transparent 1px);
-  background-size:60px 60px;
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:80px 80px;
+  opacity:.28;
+  -webkit-mask-image:radial-gradient(ellipse 82% 62% at 50% 0%,#000 0%,transparent 76%);
+  mask-image:radial-gradient(ellipse 82% 62% at 50% 0%,#000 0%,transparent 76%);
 }
-
-::selection{background:var(--accent);color:var(--accent-invert)}
+::selection{background:var(--accent);color:var(--on-accent)}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit;text-decoration:none}
-button{font-family:inherit;cursor:pointer;border:none;background:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input,textarea,select{font-family:inherit;font-size:1rem}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-
-h1,h2,h3,h4,h5,h6{font-family:var(--font-display);font-weight:700;line-height:1.05;color:var(--fg)}
-h1{font-size:clamp(2.5rem,5vw,4.5rem);letter-spacing:-.04em}
-h2{font-size:clamp(1.75rem,3.5vw,2.75rem);letter-spacing:-.02em}
-h3{font-size:clamp(1.25rem,2.5vw,1.75rem)}
-p{color:var(--fg-soft)}
-.text-muted{color:var(--muted)}
-.text-accent{color:var(--accent)}
-.mono{font-family:var(--font-mono);font-size:.875rem}
-
-.container{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-
-/* ===== Buttons - Brutalist ===== */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  padding:14px 28px;border:2px solid var(--border);
-  font-family:var(--font-display);font-weight:700;font-size:.9375rem;
-  letter-spacing:.02em;text-transform:uppercase;
-  transition:all .15s ease;position:relative;
-  background:var(--bg);color:var(--fg);
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4,h5,h6{
+  font-family:var(--font-display),var(--font-ar);
+  font-weight:700;line-height:1.15;color:var(--ink);
 }
-.btn::before{content:'';position:absolute;inset:0;background:var(--fg);transform:scaleX(0);transform-origin:right;transition:transform .2s ease;z-index:-1}
-.btn:hover::before{transform:scaleX(1)}
-.btn span{position:relative;z-index:1;transition:color .2s}
-.btn:hover span,.btn:focus-visible span{color:var(--bg)}
-.btn:active{transform:scale(.98)}
-.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.btn-primary{background:var(--accent);color:var(--accent-invert);border-color:var(--accent)}
-.btn-primary::before{background:var(--accent)}
-.btn-primary:hover{color:var(--accent-invert)}
-.btn-primary:hover::before{transform:scaleX(0)}
-.btn-ghost{background:transparent;color:var(--fg);border-color:var(--border)}
-.btn-ghost:hover{background:var(--accent);color:var(--accent-invert)}
-.btn-sm{padding:10px 20px;font-size:.8125rem}
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:-.03em}
+html[lang="fr"] h1,html[lang="fr"] h2,html[lang="fr"] h3{letter-spacing:-.02em}
+p{color:var(--ink-soft)}
+.en,[dir="ltr"]{direction:ltr;unicode-bidi:isolate}
+.skip-link{
+  position:absolute;top:-70px;inset-inline-start:16px;z-index:200;
+  padding:12px 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);
+  font-weight:700;font-size:.85rem;transition:top .2s var(--ease);
+}
+.skip-link:focus{top:14px}
+
+/* ===== Layout ===== */
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+.section{padding:clamp(64px,8vw,104px) 0;position:relative}
+.section-header{max-width:680px;margin:0 auto clamp(36px,5vw,52px);text-align:center}
+.section-label{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 13px;border-radius:999px;
+  background:var(--accent-soft);color:var(--accent-strong);
+  font-family:var(--font-display);font-size:.66rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;
+}
+.section-title{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.2;margin-bottom:10px}
+.section-desc{color:var(--muted);font-size:1rem;line-height:1.85}
 
 /* ===== Header ===== */
 .site-header{
-  position:fixed;top:0;inset-inline:0;z-index:100;
-  height:var(--header-h);
-  background:var(--bg);
-  border-bottom:2px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;
-  gap:24px;padding:0 24px;
+  position:fixed;top:0;inset-inline:0;z-index:100;height:var(--header-h);
+  background:var(--header-bg);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  backdrop-filter:blur(18px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .3s var(--ease),border-color .3s var(--ease);
 }
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;max-width:var(--max);margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.site-header.scrolled{box-shadow:0 18px 40px -32px rgba(23,33,29,.4);border-color:var(--line-strong)}
+.header-inner{
+  width:min(var(--max),calc(100% - 40px));height:100%;margin-inline:auto;
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px;justify-self:start;min-width:0}
 .brand-mark{
-  width:48px;height:48px;border:3px solid var(--border);
-  display:grid;place-items:center;
-  background:var(--bg);
-  transition:all .2s;
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:var(--accent);color:var(--on-accent);
+  box-shadow:0 10px 20px -12px var(--accent);
 }
-.brand-mark:hover{background:var(--accent);border-color:var(--accent)}
-.brand-mark svg{width:24px;height:24px;stroke:var(--fg);transition:stroke .2s}
-.brand-mark:hover svg{stroke:var(--accent-invert)}
-.brand-text{display:flex;flex-direction:column;line-height:1.1}
-.brand-text strong{font-family:var(--font-display);font-weight:700;font-size:1.125rem;letter-spacing:-.02em}
-.brand-text small{font-family:var(--font-ui);font-size:.6875rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-
-.nav{display:flex;align-items:center;gap:8px}
+.brand-mark svg{width:22px;height:22px;stroke:currentColor}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-text strong{font-family:var(--font-ar);font-weight:800;font-size:1.02rem;white-space:nowrap}
+.brand-text small{
+  font-family:var(--font-display);font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);white-space:nowrap;
+}
+.nav{
+  justify-self:center;display:flex;align-items:center;gap:3px;
+  padding:5px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow-sm);
+}
 .nav a{
-  padding:10px 16px;border:2px solid transparent;
-  font-family:var(--font-display);font-weight:600;font-size:.875rem;
-  color:var(--fg-soft);text-transform:uppercase;letter-spacing:.05em;
-  transition:all .15s;position:relative;
+  padding:8px 15px;border-radius:999px;font-size:.82rem;font-weight:600;
+  color:var(--ink-soft);transition:background .2s,color .2s;
 }
-.nav a::after{content:'';position:absolute;bottom:-2px;right:0;left:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:right;transition:transform .2s}
-.nav a:hover,.nav a:focus-visible{color:var(--accent);border-color:var(--border);border-bottom-color:transparent}
-.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1);transform-origin:left}
-.nav .nav-cta{
-  margin-inline-start:8px;background:var(--accent);color:var(--accent-invert);
-  border-color:var(--accent);padding:12px 24px;
+.nav a:hover,.nav a:focus-visible{background:var(--accent-soft);color:var(--accent-strong)}
+.nav .nav-cta{background:var(--ink);color:var(--bg)}
+.nav .nav-cta:hover,.nav .nav-cta:focus-visible{background:var(--accent);color:var(--on-accent)}
+.header-actions{display:flex;align-items:center;gap:10px;justify-self:end}
+.lang-switcher{
+  display:flex;align-items:center;gap:2px;padding:3px;
+  border:1px solid var(--line);border-radius:999px;background:var(--surface);
 }
-.nav .nav-cta:hover{background:transparent;color:var(--accent);border-color:var(--accent)}
+.lang-btn{
+  padding:5px 10px;border-radius:999px;font-family:var(--font-display);
+  font-size:.66rem;font-weight:700;letter-spacing:.05em;color:var(--muted);
+  transition:background .2s,color .2s;
+}
+.lang-btn:hover{color:var(--accent-strong)}
+.lang-btn.active{background:var(--accent);color:var(--on-accent)}
+.menu-btn{
+  display:none;width:42px;height:42px;border-radius:12px;align-items:center;justify-content:center;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  transition:background .2s,border-color .2s,color .2s;
+}
+.menu-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.menu-btn svg{width:22px;height:22px}
 
-.menu-btn{display:none;width:44px;height:44px;border:2px solid var(--border);align-items:center;justify-content:center;color:var(--fg);background:var(--bg)}
-.menu-btn:hover{background:var(--accent);color:var(--accent-invert);border-color:var(--accent)}
-.menu-btn svg{width:24px;height:24px;stroke-width:2}
-
-/* ===== Main ===== */
-#main{padding-top:calc(var(--header-h) + 40px)}
-.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
-
-/* ===== Hero - Editorial ===== */
-.hero{padding:80px 0 60px;position:relative}
-.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:start}
+/* ===== Hero ===== */
+.hero{padding:calc(var(--header-h) + clamp(48px,7vw,84px)) 0 clamp(36px,5vw,56px);position:relative}
+.hero-copy{max-width:860px;margin-inline:auto;text-align:center}
 .hero-badge{
-  display:inline-block;padding:8px 16px;
-  border:2px solid var(--border);background:var(--bg);
-  font-family:var(--font-display);font-weight:700;font-size:.75rem;
-  letter-spacing:.1em;text-transform:uppercase;
-  margin-bottom:24px;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink-soft);
+  font-size:.76rem;font-weight:600;box-shadow:var(--shadow-sm);
 }
-h1{margin-bottom:24px}
+.hero-badge::before{
+  content:"";width:7px;height:7px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+}
+.hero-title{
+  font-size:clamp(2.35rem,5.4vw,4.4rem);line-height:1.16;
+  margin:22px 0 20px;
+}
+html[lang="en"] .hero-title{letter-spacing:-.04em}
+html[lang="fr"] .hero-title{letter-spacing:-.03em}
+@media (min-width:1001px){
+  html[lang="fr"] .hero-title{font-size:clamp(1.9rem,4.6vw,3.4rem)}
+}
+.hero-title .accent{color:var(--accent)}
+.hero-title-sub{color:var(--ink-soft);font-weight:600}
 .hero-lead{
-  font-size:clamp(1.125rem,2vw,1.375rem);
-  color:var(--fg-soft);max-width:55ch;
-  font-weight:400;margin-bottom:32px;line-height:1.8
+  max-width:66ch;margin:0 auto 30px;color:var(--muted);
+  font-size:clamp(1rem,1.6vw,1.14rem);line-height:1.95;
 }
-.hero-lead b{color:var(--fg);font-weight:600}
-.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:40px}
-.hero-stats{display:flex;flex-wrap:wrap;gap:32px;padding-top:24px;border-top:2px solid var(--border);list-style:none}
-.hero-stats li{display:flex;flex-direction:column;gap:4px}
-.hero-stats .num{font-family:var(--font-display);font-weight:700;font-size:2rem;line-height:1;color:var(--accent)}
-.hero-stats .lbl{font-size:.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.hero-lead b{color:var(--ink);font-weight:700}
+.hero-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.hero-stats{
+  display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;
+  gap:clamp(18px,4vw,44px);margin:38px 0 0;padding:0;list-style:none;
+}
+.hero-stats li{
+  min-width:112px;padding-inline:clamp(14px,3vw,30px);
+  border-inline-start:1px solid var(--line);
+}
+.hero-stats li:first-child{border-inline-start:0;padding-inline-start:0}
+.hero-stats li:last-child{padding-inline-end:0}
+.hero-stats .num{
+  display:block;font-family:var(--font-display);font-weight:700;
+  font-size:clamp(1.55rem,2.6vw,2.05rem);line-height:1.1;color:var(--accent);
+}
+.hero-stats .lbl{display:block;margin-top:3px;font-size:.76rem;color:var(--muted)}
+.hero-showcase{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;max-width:980px;margin:clamp(40px,6vw,64px) auto 0;
+}
+.showcase-card{
+  position:relative;overflow:hidden;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-md);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.showcase-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.showcase-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.showcase-label{
+  position:absolute;inset-block-start:14px;inset-inline-start:14px;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--header-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:.7rem;font-weight:700;color:var(--ink);
+}
+.showcase-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
 
-.hero-visual{position:relative}
-.visual-card{
-  border:3px solid var(--border);background:var(--bg);
-  padding:24px;position:relative;
-  transform:rotate(-2deg);transition:transform .3s;
-}
-.visual-card:hover{transform:rotate(0deg) scale(1.02)}
-.visual-card img{border:2px solid var(--border);background:var(--bg-alt)}
-.visual-label{
-  position:absolute;bottom:-12px;right:-12px;
-  padding:8px 16px;background:var(--accent);color:var(--accent-invert);
-  font-family:var(--font-display);font-weight:700;font-size:.75rem;
-  letter-spacing:.1em;text-transform:uppercase;
+/* ===== Footer ===== */
+.site-footer{border-top:1px solid var(--line);padding:32px 0;margin-top:20px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted)}
+.footer-brand .brand-mark{width:34px;height:34px;border-radius:10px;box-shadow:none}
+.footer-brand .brand-mark svg{width:17px;height:17px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:.78rem}
+.footer-links a{color:var(--muted);transition:color .2s}
+.footer-links a:hover{color:var(--accent-strong)}
+.footer-copy{
+  font-family:var(--font-display);font-size:.66rem;
+  text-transform:uppercase;color:var(--muted);
 }
 
-/* ===== Sections ===== */
-.section{padding:100px 0;position:relative}
-.section-header{margin-bottom:56px;max-width:600px}
-.section-label{
-  display:inline-block;padding:6px 12px;
-  border:2px solid var(--border);background:var(--bg);
-  font-family:var(--font-display);font-weight:700;font-size:.6875rem;
-  letter-spacing:.15em;text-transform:uppercase;
-  margin-bottom:16px;
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:12px 22px;border-radius:999px;border:1px solid transparent;
+  font-family:var(--font-ui);font-weight:700;font-size:.86rem;line-height:1.2;
+  transition:transform .2s var(--ease),background .2s,border-color .2s,color .2s,box-shadow .2s;
 }
-.section-title{margin-bottom:12px}
-.section-desc{color:var(--fg-soft);font-size:1.0625rem;line-height:1.8}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+.btn-primary{
+  background:var(--accent);color:var(--on-accent);
+  box-shadow:0 14px 26px -16px var(--accent);
+}
+.btn-primary:hover{background:var(--accent-strong);transform:translateY(-2px);box-shadow:0 18px 32px -16px var(--accent)}
+.btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent-strong);transform:translateY(-2px)}
+.btn-sm{padding:10px 17px;font-size:.79rem}
 
-/* ===== Projects - Editorial Cards ===== */
+/* ===== Projects ===== */
+.projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
 .project{
-  border:3px solid var(--border);background:var(--bg);
-  overflow:hidden;margin-bottom:40px;
-  transition:all .2s;
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
 }
-@media(hover:hover){
-  .project:hover{
-    transform:translate(-4px,-4px);
-    box-shadow:8px 8px 0 0 var(--accent);
-    border-color:var(--accent);
-  }
-  .project:hover h3{color:var(--accent)}
-  .project:hover p{color:var(--fg)}
-  .project:hover .project-features li{color:var(--fg)}
-  .project:hover .project-kicker{background:var(--accent);color:var(--accent-invert);border-color:var(--accent)}
-  .project:hover .project-tags span{border-color:var(--accent);color:var(--accent)}
-.project-media{position:relative;overflow:hidden;background:var(--bg-alt)}
-.project-media img{width:100%;display:block;transition:transform .4s}
-@media(hover:hover){.project:hover .project-media img{transform:scale(1.05)}}
-.project-body{padding:32px}
+.project:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--accent)}
+.project-media{position:relative;overflow:hidden;background:var(--surface-2)}
+.project-media img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s var(--ease)}
+.project:hover .project-media img{transform:scale(1.04)}
+.project-body{padding:26px;display:flex;flex-direction:column;flex:1}
 .project-kicker{
-  display:inline-block;padding:6px 12px;
-  border:2px solid var(--border);background:var(--bg);
-  font-family:var(--font-display);font-weight:700;font-size:.6875rem;
-  letter-spacing:.1em;text-transform:uppercase;
-  margin-bottom:16px;
+  display:inline-flex;align-self:flex-start;padding:5px 10px;border-radius:999px;
+  background:var(--gold-soft);color:var(--gold);
+  font-family:var(--font-display);font-size:.62rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;
 }
-.project h3{font-size:clamp(1.375rem,2.5vw,1.75rem);line-height:1.15;margin-bottom:8px}
-.project h3 span{display:block;font-family:var(--font-ui);font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-.project p{color:var(--fg-soft);font-size:1rem;margin:20px 0 24px;line-height:1.85}
-.project-features{list-style:none;display:grid;gap:10px;margin-bottom:28px}
+.project h3{font-size:clamp(1.3rem,2vw,1.55rem);line-height:1.3}
+.project-en{
+  display:block;margin-top:4px;text-align:inherit;
+  font-family:var(--font-display);font-size:.7rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+}
+.project-ar{
+  display:block;margin-top:3px;text-align:inherit;
+  font-family:var(--font-ar);font-size:.78rem;font-weight:600;
+  color:var(--muted);
+}
+.project p{color:var(--muted);font-size:.94rem;line-height:1.85;margin:14px 0 18px}
+.project-features{list-style:none;display:grid;gap:8px;margin:0 0 20px}
 .project-features li{
-  position:relative;padding-inline-start:28px;
-  font-size:.9375rem;color:var(--fg-soft);line-height:1.7
+  position:relative;padding-inline-start:18px;
+  font-size:.87rem;color:var(--ink-soft);line-height:1.65;
 }
-.project-features li::before{content:'—';position:absolute;right:0;top:0;color:var(--accent);font-weight:700}
-.project-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.project-features li::before{
+  content:"";position:absolute;inset-inline-start:0;top:.62em;
+  width:6px;height:6px;border-radius:50%;background:var(--accent);
+}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
 .project-tags span{
-  padding:6px 12px;border:2px solid var(--border);background:var(--bg);
-  font-family:var(--font-ui);font-size:.6875rem;font-weight:600;
+  padding:5px 10px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface-2);color:var(--ink-soft);
+  font-family:var(--font-display);font-size:.6rem;font-weight:600;
   letter-spacing:.05em;text-transform:uppercase;
 }
-.project-links{display:flex;flex-wrap:wrap;gap:12px}
-.project-links .btn{padding:12px 22px;font-size:.8125rem}
-.project-rev .project-media{order:2}
-.project-rev .project-body{order:1}
+.project-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 
-/* ===== Values - Brutalist Blocks ===== */
-.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+/* ===== Values ===== */
+.values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .value{
-  border:3px solid var(--border);background:var(--bg);
-  padding:32px;transition:all .2s;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
 }
-@media(hover:hover){
-  .value:hover{
-    transform:translate(-3px,-3px);
-    box-shadow:6px 6px 0 0 var(--accent);
-    border-color:var(--accent);
-  }
-  .value:hover h3{color:var(--accent)}
-  .value:hover p{color:var(--fg)}
-  .value:hover .value-icon{border-color:var(--accent);stroke:var(--accent)}
+.value:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--accent)}
 .value-icon{
-  width:64px;height:64px;border:3px solid var(--border);
-  display:grid;place-items:center;margin-bottom:20px;
-  background:var(--bg);
+  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent-strong);margin-bottom:18px;
 }
-.value-icon svg{width:28px;height:28px;stroke:var(--fg)}
-.value h3{font-size:1.125rem;margin-bottom:10px}
-.value p{font-size:.9375rem;color:var(--muted);line-height:1.8}
+.value:nth-child(2) .value-icon{background:var(--gold-soft);color:var(--gold)}
+.value-icon svg{width:23px;height:23px}
+.value h3{font-size:1.08rem;margin-bottom:8px}
+.value p{font-size:.89rem;color:var(--muted);line-height:1.8;margin:0}
 
 /* ===== About ===== */
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:start}
-.about-text p{color:var(--fg-soft);margin-top:16px;font-size:1.0625rem;line-height:1.9}
-.about-text p strong{color:var(--fg);font-weight:600}
-.about-cards{display:grid;gap:16px}
-.about-card{
-  display:flex;gap:16px;align-items:flex-start;
-  border:2px solid var(--border);background:var(--bg);
-  padding:20px 24px;transition:all .2s;
-}
-@media(hover:hover){
-  .about-card:hover{
-    transform:translateX(-4px);
-    box-shadow:4px 4px 0 0 var(--accent);
-    border-color:var(--accent);
-  }
-  .about-card:hover h3{color:var(--accent)}
-  .about-card:hover p{color:var(--fg)}
-  .about-card:hover svg{stroke:var(--accent)}
-.about-card svg{width:28px;height:28px;stroke:var(--accent);flex:0 0 auto;stroke-width:2}
-.about-card h3{font-size:1rem;margin-bottom:6px}
-.about-card p{font-size:.875rem;color:var(--muted);margin:0;line-height:1.7}
-.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,56px);align-items:start}
+.about .section-header{max-width:none;margin:0 0 22px;text-align:start}
+.about-text p{color:var(--muted);font-size:1rem;line-height:1.9;margin-bottom:14px}
+.about-text strong{color:var(--ink);font-weight:700}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .skills span{
-  padding:8px 16px;border:2px solid var(--border);background:var(--bg);
-  font-family:var(--font-display);font-size:.75rem;font-weight:600;
-  letter-spacing:.05em;text-transform:uppercase;
+  padding:7px 12px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);font-size:.73rem;font-weight:600;color:var(--ink-soft);
 }
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.about-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:20px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
+}
+.about-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--accent)}
+.about-card svg{width:22px;height:22px;color:var(--accent);margin-bottom:12px}
+.about-card h3{font-size:.94rem;margin-bottom:5px}
+.about-card p{font-size:.79rem;color:var(--muted);line-height:1.65;margin:0}
 
 /* ===== Contact ===== */
 .contact{
-  border:3px solid var(--border);background:var(--bg);
-  padding:56px 48px;text-align:center;position:relative;
+  position:relative;overflow:hidden;border-radius:28px;
+  padding:clamp(44px,6vw,72px) clamp(24px,4vw,48px);text-align:center;
+  background:linear-gradient(135deg,var(--contact-a),var(--contact-b));
+  color:#fff;box-shadow:var(--shadow-lg);
 }
-.contact::before{
-  content:'';position:absolute;top:-8px;left:-8px;right:-8px;bottom:-8px;
-  border:3px solid var(--accent);pointer-events:none;z-index:-1;
+.contact::before,.contact::after{
+  content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none;
 }
-.contact h2{margin-bottom:16px}
-.contact p{color:var(--fg-soft);max-width:55ch;margin:0 auto 32px;font-size:1.0625rem;line-height:1.8}
-.contact-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
-
-/* ===== Footer ===== */
-.site-footer{
-  border-top:2px solid var(--border);padding:32px 0;margin-top:40px
+.contact::before{width:420px;height:420px;inset-block-start:-230px;inset-inline-end:-110px}
+.contact::after{width:280px;height:280px;inset-block-end:-170px;inset-inline-start:-80px}
+.contact h2{position:relative;color:#fff;font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.25;margin-bottom:12px}
+.contact p{
+  position:relative;color:rgba(255,255,255,.86);max-width:56ch;
+  margin:0 auto 28px;font-size:1rem;line-height:1.85;
 }
-.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px}
-.footer-brand{display:flex;align-items:center;gap:10px;font-size:.8125rem;color:var(--muted)}
-.footer-brand .brand-mark{width:36px;height:36px;border-width:2px}
-.footer-brand .brand-mark svg{width:18px;height:18px}
-.footer-links{display:flex;gap:24px;font-size:.8125rem;color:var(--muted)}
-.footer-links a:hover{color:var(--accent)}
-.footer-copy{font-size:.75rem;color:var(--muted);font-family:var(--font-display);letter-spacing:.05em;text-transform:uppercase}
-
-/* ===== Language Switcher ===== */
-.lang-switcher{display:flex;align-items:center;gap:4px;padding:4px;background:var(--bg-alt);border:2px solid var(--border);border-radius:6px}
-.lang-btn{padding:6px 12px;font-family:var(--font-display);font-weight:600;font-size:.6875rem;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-soft);background:transparent;border:none;border-radius:4px;cursor:pointer;transition:all .15s}
-.lang-btn:hover{color:var(--accent);background:var(--bg);transform:scale(1.05)}
-.lang-btn.active:hover{color:var(--accent-invert);background:var(--accent)}
-.lang-btn.active{color:var(--accent-invert);background:var(--accent)}
-.lang-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.contact-actions{position:relative;display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.contact .btn-primary{background:#fff;color:var(--contact-a);box-shadow:0 16px 34px -18px rgba(0,0,0,.5)}
+.contact .btn-primary:hover{background:#f1f6f3;color:var(--contact-a)}
+.contact .btn-ghost{background:transparent;border-color:rgba(255,255,255,.38);color:#fff}
+.contact .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.7);color:#fff}
 
 /* ===== Reveal ===== */
-.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .reveal.in{opacity:1;transform:none}
-.js .reveal.d1{transition-delay:.06s}
-.js .reveal.d2{transition-delay:.12s}
-.js .reveal.d3{transition-delay:.18s}
+.js .reveal.d1{transition-delay:.07s}
+.js .reveal.d2{transition-delay:.14s}
+.js .reveal.d3{transition-delay:.21s}
 
 /* ===== Responsive ===== */
-@media (max-width:1000px){
-  .hero{padding-top:60px}
-  .hero-grid{grid-template-columns:1fr;gap:40px}
-  .hero-visual{order:-1}
-  .about{grid-template-columns:1fr;gap:40px}
-  .values{grid-template-columns:1fr;gap:16px}
-  .project{margin-bottom:32px}
+@media (max-width: 1000px){
+  .hero-title{font-size:clamp(2.2rem,6.4vw,3.6rem)}
+  .about{grid-template-columns:1fr}
 }
-@media (max-width:760px){
-  .container{width:calc(100% - 32px)}
-  .site-header{height:64px;padding:0 16px}
-  .menu-btn{display:flex}
-  .nav{position:fixed;top:var(--header-h);inset-inline:0;flex-direction:column;align-items:stretch;gap:8px;background:var(--bg);border-bottom:2px solid var(--border);padding:16px 20px;transform:translateY(-100%);opacity:0;visibility:hidden;transition:.2s;box-shadow:0 8px 0 0 var(--accent)}
-  .nav.open{transform:translateY(0);opacity:1;visibility:visible}
-  .nav a{padding:14px 16px;text-align:center;border-width:2px;border-color:var(--border);border-bottom-color:transparent}
-  .nav a:hover{border-color:var(--border);border-bottom-color:transparent}
-  .nav .nav-cta{margin:8px 0 0;text-align:center}
-  .hero{padding:50px 0 40px}
-  .hero-stats{gap:20px}
-  .hero-stats .num{font-size:1.5rem}
-  .section{padding:70px 0}
-  .project-body{padding:24px}
-  .project h3{font-size:1.25rem}
-  .contact{padding:40px 24px}
-  .footer-inner{flex-direction:column;align-items:flex-start}
-  .visual-label{bottom:-10px;right:-10px;padding:6px 12px;font-size:.6875rem}
+@media (max-width: 900px){
+  .header-inner{display:flex;justify-content:space-between;gap:14px}
+  .menu-btn{display:inline-flex}
+  .nav{
+    position:fixed;top:calc(var(--header-h) + 10px);inset-inline:14px;width:calc(100% - 28px);
+    flex-direction:column;align-items:stretch;gap:5px;padding:10px;
+    border-radius:18px;background:var(--surface);border:1px solid var(--line);
+    box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;
+    transform:translateY(-8px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s;
+  }
+  .nav.open{opacity:1;visibility:visible;transform:none}
+  .nav a{padding:12px 16px;text-align:center;border-radius:12px}
+  .nav .nav-cta{margin-top:4px}
+  .brand-text small{display:none}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
-  .js .reveal{opacity:1;transform:none}
+@media (max-width: 820px){
+  .projects-grid{grid-template-columns:1fr}
+  .values{grid-template-columns:1fr}
+  .about-cards{grid-template-columns:1fr 1fr}
+  .footer-inner{justify-content:center;text-align:center}
+  .footer-brand{justify-content:center}
 }
+@media (max-width: 680px){
+  .wrap,.header-inner{width:calc(100% - 32px)}
+  :root{--header-h:66px}
+  .hero{padding-top:calc(var(--header-h) + 40px)}
+  .hero-showcase{grid-template-columns:1fr;max-width:520px}
+  .hero-stats{gap:16px}
+  .hero-stats li{min-width:96px;padding-inline:14px}
+  .about-cards{grid-template-columns:1fr}
+  .contact{border-radius:22px}
+  .footer-links{gap:14px;justify-content:center}
+  .footer-copy{width:100%;text-align:center}
+}
+@media (max-width: 520px){
+  .brand-text strong{font-size:.94rem}
+  .lang-btn{padding:5px 8px;font-size:.62rem}
+  .hero-title{font-size:clamp(2rem,9vw,2.7rem)}
+  .hero-stats{flex-direction:column;align-items:center;gap:14px}
+  .hero-stats li{
+    border-inline-start:0;border-block-start:1px solid var(--line);
+    padding:14px 0 0;width:100%;
+  }
+  .hero-stats li:first-child{border-block-start:0;padding-block-start:0}
+  .hero-cta .btn{width:100%}
+  .project-body{padding:22px}
+  .value{padding:24px}
+  .section-header{margin-bottom:32px}
+}
+
 </style>
+<script src="i18n.js" defer></script>
 </head>
 <body>
-<a class="sr-only" href="#main" style="position:absolute;top:-60px;right:16px;z-index:100;padding:12px 20px;background:var(--accent);color:var(--accent-invert);border:2px solid var(--border);font-weight:700;font-family:var(--font-display);text-transform:uppercase;font-size:.8125rem;transition:top .2s" onfocus="this.style.top='14px'">تجاوز إلى المحتوى</a>
+<a class="skip-link" href="#main">تجاوز إلى المحتوى</a>
 
-<header class="site-header" role="banner">
+<header class="site-header" id="siteHeader" role="banner">
   <div class="header-inner">
     <a class="brand" href="#top">
       <span class="brand-mark" aria-hidden="true">
@@ -452,173 +523,175 @@ h1{margin-bottom:24px}
     </a>
 
     <nav class="nav" id="nav" aria-label="التنقل الرئيسي">
-      <a href="#work">الأعمال</a>
-      <a href="#values">المنهجية</a>
-      <a href="#about">عنّي</a>
-      <a class="nav-cta" href="#contact">تواصل</a>
+      <a href="#work" data-i18n="nav.work">الأعمال</a>
+      <a href="#values" data-i18n="nav.values">المنهجية</a>
+      <a href="#about" data-i18n="nav.about">عنّي</a>
+      <a class="nav-cta" href="#contact" data-i18n="nav.contact">تواصل</a>
     </nav>
 
-    <div class="lang-switcher" id="langSwitcher" role="group" aria-label="اختيار اللغة">
-      <button class="lang-btn active" data-lang="ar" aria-pressed="true">AR</button>
-      <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-      <button class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+    <div class="header-actions">
+      <div class="lang-switcher" id="langSwitcher" role="group" aria-label="اختيار اللغة">
+        <button class="lang-btn active" type="button" data-lang="ar" aria-pressed="true">AR</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="فتح القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
     </div>
-
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="فتح القائمة">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-    </button>
   </div>
 </header>
 
 <main id="main">
   <span id="top"></span>
 
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
       <div class="hero-copy">
-        <span class="hero-badge">متاح للمشاريع الجديدة</span>
-        <h1>أبني <span style="color:var(--accent)">أنظمة ويب هادئة</span><br>تعمل دون اتصال</h1>
-        <p class="hero-lead">
-          مطوّر ويب وصانع منتجات رقمية. أحوّل الأفكار اليومية إلى
-          <b>أدوات عربية بسيطة وسريعة</b> تعمل في المتصفح — دون حسابات، ودون تتبّع،
-          وبياناتك تبقى على جهازك.
-        </p>
+        <span class="hero-badge" data-i18n="hero.available">متاح للمشاريع الجديدة</span>
+        <h1 class="hero-title" id="heroTitle" data-i18n="hero.title">أبني <span class="accent">أنظمة ويب هادئة</span><br><span class="hero-title-sub">تعمل دون اتصال</span></h1>
+        <p class="hero-lead" data-i18n="hero.lead">مطوّر ويب وصانع منتجات رقمية. أحوّل الأفكار اليومية إلى <b>أدوات عربية بسيطة وسريعة</b> تعمل في المتصفح — دون حسابات، ودون تتبّع، وبياناتك تبقى على جهازك.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#work">
-            استكشف أعمالي
+            <span data-i18n="hero.explore_work">استكشف أعمالي</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
           <a class="btn btn-ghost" href="mailto:ettouktio@gmail.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            راسلني
+            <span data-i18n="hero.contact_me">راسلني</span>
           </a>
         </div>
         <ul class="hero-stats">
-          <li><span class="num">2</span><span class="lbl">منتجان مباشرين</span></li>
-          <li><span class="num">100%</span><span class="lbl">بدون خادم</span></li>
-          <li><span class="num">صفر</span><span class="lbl">تتبّع</span></li>
+          <li><span class="num">2</span><span class="lbl" data-i18n="hero.stat_products">منتجان مباشران</span></li>
+          <li><span class="num">100%</span><span class="lbl" data-i18n="hero.stat_offline">بدون خادم</span></li>
+          <li><span class="num" data-i18n="hero.stat_zero">صفر</span><span class="lbl" data-i18n="hero.stat_tracking">تتبّع</span></li>
         </ul>
       </div>
 
-      <div class="hero-visual" aria-hidden="true">
-        <div class="visual-card">
-          <img src="https://raw.githubusercontent.com/ettouktio/oussama-daily-command-center/main/assets/icons/og-image.png" alt="مركز اليومية — لقطة من الواجهة" width="1200" height="630" fetchpriority="high">
-          <span class="visual-label">مركز اليومية</span>
-        </div>
-        <div class="visual-card" style="position:absolute;top:60px;right:-40px;width:45%;transform:rotate(3deg);padding:16px">
-          <img src="https://raw.githubusercontent.com/ettouktio/digital-product-workspace/main/assets/icons/og-image.png" alt="مساحة العمل الرقمية — لقطة من الواجهة" width="1200" height="630" loading="lazy">
-          <span class="visual-label" style="bottom:auto;top:-12px;right:auto;left:-12px">مساحة العمل</span>
-        </div>
+      <div class="hero-showcase">
+        <a class="showcase-card" href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener">
+          <img src="https://raw.githubusercontent.com/ettouktio/oussama-daily-command-center/main/assets/icons/og-image.png" alt="مركز اليومية — لوحة قيادة للعبادات والعادات والمهام" width="1200" height="630" fetchpriority="high">
+          <span class="showcase-label" data-i18n="showcase.daily">مركز اليومية</span>
+        </a>
+        <a class="showcase-card" href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener">
+          <img src="https://raw.githubusercontent.com/ettouktio/digital-product-workspace/main/assets/icons/og-image.png" alt="مساحة العمل الرقمية — من الفكرة إلى أول بيع" width="1200" height="630" loading="lazy">
+          <span class="showcase-label" data-i18n="showcase.workspace">مساحة العمل</span>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Work -->
   <section class="section" id="work">
     <div class="wrap">
       <div class="section-header reveal">
-        <span class="section-label">Selected Work</span>
-        <h2 class="section-title">أعمال مختارة</h2>
-        <p class="section-desc">منتجان مبنيّان بالكامل من الفكرة إلى الإطلاق — تصميم، تطوير، توثيق، ونشر.</p>
+        <span class="section-label" data-i18n="work.label">Selected Work</span>
+        <h2 class="section-title" data-i18n="work.title">أعمال مختارة</h2>
+        <p class="section-desc" data-i18n="work.desc">منتجان مبنيّان بالكامل من الفكرة إلى الإطلاق — تصميم، تطوير، توثيق، ونشر.</p>
       </div>
 
-      <article class="project reveal">
-        <div class="project-media">
-          <img src="https://raw.githubusercontent.com/ettouktio/oussama-daily-command-center/main/assets/icons/og-image.png" alt="لقطة من تطبيق مركز اليومية" width="1200" height="630" loading="lazy">
-        </div>
-        <div class="project-body">
-          <span class="project-kicker">Productivity · PWA · Offline-First</span>
-          <h3>مركز اليومية <span>Daily Command Center</span></h3>
-          <p>لوحة قيادة يومية تجمع العبادات والعادات والمهام والتركيز والأهداف في مكان واحد، مع مراجعة يومية وأسبوعية وإحصاءات تراكمية — كلها محلية 100%.</p>
-          <ul class="project-features">
-            <li>مصفوفة أيزنهاور، بومودورو، وأهداف 90 يوماً</li>
-            <li>نتيجة يومية مركّبة وسلاسل استمرار للعبادات والعادات</li>
-            <li>تصدير واستيراد البيانات — دون خادم، ملكيتك كاملة</li>
-            <li>تصميم إسلامي هادئ: ألوان ذهبية وزمردية، خط أميري للقرآن</li>
-          </ul>
-          <div class="project-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>LocalStorage</span><span>PWA</span></div>
-          <div class="project-links">
-            <a class="btn btn-primary" href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener">
-              عرض مباشر
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/ettouktio/oussama-daily-command-center" target="_blank" rel="noopener">الكود على GitHub</a>
+      <div class="projects-grid">
+        <article class="project reveal">
+          <div class="project-media">
+            <img src="https://raw.githubusercontent.com/ettouktio/oussama-daily-command-center/main/assets/icons/og-image.png" alt="لقطة من تطبيق مركز اليومية" width="1200" height="630" loading="lazy">
           </div>
-        </div>
-      </article>
+          <div class="project-body">
+            <span class="project-kicker" data-i18n="work.kicker1">Productivity · PWA · Offline-First</span>
+            <h3 data-i18n="work.project1_title">مركز اليومية <span class="project-en">Daily Command Center</span></h3>
+            <p data-i18n="work.project1_desc">لوحة قيادة يومية تجمع العبادات والعادات والمهام والتركيز والأهداف في مكان واحد، مع مراجعة يومية وأسبوعية وإحصاءات تراكمية — كلها محلية 100%.</p>
+            <ul class="project-features">
+              <li data-i18n="work.project1_feature1">مصفوفة أيزنهاور، بومودورو، وأهداف 90 يوماً</li>
+              <li data-i18n="work.project1_feature2">نتيجة يومية مركّبة وسلاسل استمرار للعبادات والعادات</li>
+              <li data-i18n="work.project1_feature3">تصدير واستيراد البيانات — دون خادم، ملكيتك كاملة</li>
+              <li data-i18n="work.project1_feature4">تصميم إسلامي هادئ: ألوان ذهبية وزمردية، خط أميري للقرآن</li>
+            </ul>
+            <div class="project-tags">
+              <span data-i18n="work.tag_html">HTML5</span>
+              <span data-i18n="work.tag_css">CSS3</span>
+              <span data-i18n="work.tag_js">JavaScript</span>
+              <span data-i18n="work.tag_ls">LocalStorage</span>
+              <span data-i18n="work.tag_pwa">PWA</span>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-primary btn-sm" href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener">
+                <span data-i18n="work.live_demo">عرض مباشر</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/ettouktio/oussama-daily-command-center" target="_blank" rel="noopener" data-i18n="work.source_code">الكود على GitHub</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="project project-rev reveal">
-        <div class="project-media">
-          <img src="https://raw.githubusercontent.com/ettouktio/digital-product-workspace/main/assets/icons/og-image.png" alt="لقطة من تطبيق مساحة العمل الرقمية" width="1200" height="630" loading="lazy">
-        </div>
-        <div class="project-body">
-          <span class="project-kicker">Business · PWA · Terminal UI</span>
-          <h3>مساحة العمل الرقمية <span>Digital Product Workspace</span></h3>
-          <p>مسار متكامل لصانع المنتجات الرقمية: من استكشاف الفكرة وتقييمها إلى بناء المنتج وتسويقه ومتابعة أول مبيعاته — في واجهة ترمينال نيوني.</p>
-          <ul class="project-features">
-            <li>32 فكرة منتج + أداة تقييم من 25 نقطة</li>
-            <li>13 نموذجاً جاهزاً وخطة تسويق 90 يوماً</li>
-            <li>متابعة المؤشرات وقائمة إطلاق من 28 خطوة</li>
-            <li>واجهة داكنة/فاتحة، ألوان سيان/ماجينتا/أصفر</li>
-          </ul>
-          <div class="project-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PWA</span><span>LocalStorage</span></div>
-          <div class="project-links">
-            <a class="btn btn-primary" href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener">
-              عرض مباشر
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/ettouktio/digital-product-workspace" target="_blank" rel="noopener">الكود على GitHub</a>
+        <article class="project reveal d1">
+          <div class="project-media">
+            <img src="https://raw.githubusercontent.com/ettouktio/digital-product-workspace/main/assets/icons/og-image.png" alt="لقطة من تطبيق مساحة العمل الرقمية" width="1200" height="630" loading="lazy">
           </div>
-        </div>
-      </article>
+          <div class="project-body">
+            <span class="project-kicker" data-i18n="work.kicker2">Business · PWA · Terminal UI</span>
+            <h3 data-i18n="work.project2_title">مساحة العمل الرقمية <span class="project-en">Digital Product Workspace</span></h3>
+            <p data-i18n="work.project2_desc">مسار متكامل لصانع المنتجات الرقمية: من استكشاف الفكرة وتقييمها إلى بناء المنتج وتسويقه ومتابعة أول مبيعاته — في واجهة ترمينال نيوني.</p>
+            <ul class="project-features">
+              <li data-i18n="work.project2_feature1">32 فكرة منتج + أداة تقييم من 25 نقطة</li>
+              <li data-i18n="work.project2_feature2">13 نموذجاً جاهزاً وخطة تسويق 90 يوماً</li>
+              <li data-i18n="work.project2_feature3">متابعة المؤشرات وقائمة إطلاق من 28 خطوة</li>
+              <li data-i18n="work.project2_feature4">واجهة داكنة/فاتحة، ألوان سيان/ماجينتا/أصفر</li>
+            </ul>
+            <div class="project-tags">
+              <span data-i18n="work.tag_html">HTML5</span>
+              <span data-i18n="work.tag_css">CSS3</span>
+              <span data-i18n="work.tag_js">JavaScript</span>
+              <span data-i18n="work.tag_pwa">PWA</span>
+              <span data-i18n="work.tag_ls">LocalStorage</span>
+            </div>
+            <div class="project-links">
+              <a class="btn btn-primary btn-sm" href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener">
+                <span data-i18n="work.live_demo">عرض مباشر</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/ettouktio/digital-product-workspace" target="_blank" rel="noopener" data-i18n="work.source_code">الكود على GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- Values -->
   <section class="section" id="values">
     <div class="wrap">
       <div class="section-header reveal">
-        <span class="section-label">How I Build</span>
-        <h2 class="section-title">المنهجية قبل الأدوات</h2>
-        <p class="section-desc">ثلاثة مبادئ بسيطة تحكم كل قرار تصميمي وتقني.</p>
+        <span class="section-label" data-i18n="values.label">How I Build</span>
+        <h2 class="section-title" data-i18n="values.title">المنهجية قبل الأدوات</h2>
+        <p class="section-desc" data-i18n="values.desc">ثلاثة مبادئ بسيطة تحكم كل قرار تصميمي وتقني.</p>
       </div>
       <div class="values">
         <div class="value reveal">
           <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div>
-          <h3>الأنظمة قبل الحماس</h3>
-          <p>الانتظام أهم من الشدة. أبني أدوات تجعل الفعل الصحيح هو الفعل الأسهل، كل يوم — بومودورو، حظر وقت، مراجعة أسبوعية.</p>
+          <h3 data-i18n="values.value1_title">الأنظمة قبل الحماس</h3>
+          <p data-i18n="values.value1_desc">الانتظام أهم من الشدة. أبني أدوات تجعل الفعل الصحيح هو الفعل الأسهل، كل يوم — بومودورو، حظر وقت، مراجعة أسبوعية.</p>
         </div>
         <div class="value reveal d1">
           <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6l-7-3z"/><path d="m9 12 2 2 4-4"/></svg></div>
-          <h3>الخصوصية أولاً</h3>
-          <p>لا حسابات، لا تتبّع، ولا خادم. بياناتك تُحفظ في متصفحك، وتصدّرها متى شئت. ملكيتك كاملة، واستقلالك مضمون.</p>
+          <h3 data-i18n="values.value2_title">الخصوصية أولاً</h3>
+          <p data-i18n="values.value2_desc">لا حسابات، لا تتبّع، ولا خادم. بياناتك تُحفظ في متصفحك، وتصدّرها متى شئت. ملكيتك كاملة، واستقلالك مضمون.</p>
         </div>
         <div class="value reveal d2">
           <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 9-12h-7l1-8z"/></svg></div>
-          <h3>البساطة الهندسية</h3>
-          <p>صفحة واحدة، بلا أطر عمل ثقيلة. سرعة عالية، كود مقروء، ووصولية من اليوم الأول. أقل كود = أقل أخطاء = صيانة أسهل.</p>
+          <h3 data-i18n="values.value3_title">البساطة الهندسية</h3>
+          <p data-i18n="values.value3_desc">صفحة واحدة، بلا أطر عمل ثقيلة. سرعة عالية، كود مقروء، ووصولية من اليوم الأول. أقل كود = أقل أخطاء = صيانة أسهل.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About -->
   <section class="section" id="about">
     <div class="wrap about">
       <div class="reveal">
-        <span class="section-label">About</span>
-        <h2 class="section-title">أهلاً، أنا اسامة.</h2>
+        <div class="section-header">
+          <span class="section-label" data-i18n="about.label">About</span>
+          <h2 class="section-title" data-i18n="about.title">أهلاً، أنا اسامة.</h2>
+        </div>
         <div class="about-text">
-          <p>
-            مطوّر ويب مهتم بتقاطع <strong>البرمجة</strong> مع <strong>الإنتاجية والعبادة</strong>.
-            بدأت بأدوات أحتاجها بنفسي، ثم أصبحت أبنيها للجميع: واجهات عربية أنيقة،
-            منطق واضح، وتجربة تعمل حتى بلا إنترنت.
-          </p>
-          <p>
-            أؤمن أن أفضل منتج هو الذي يختفي خلف هدف المستخدم. لذلك أركّز على
-            <strong>أقل عدد من الخطوات</strong>، و<strong>أوضح واجهة</strong>، و<strong>أسرع تحميل</strong>.
-          </p>
+          <p data-i18n="about.para1">مطوّر ويب مهتم بتقاطع <strong>البرمجة</strong> مع <strong>الإنتاجية والعبادة</strong>. بدأت بأدوات أحتاجها بنفسي، ثم أصبحت أبنيها للجميع: واجهات عربية أنيقة، منطق واضح، وتجربة تعمل حتى بلا إنترنت.</p>
+          <p data-i18n="about.para2">أؤمن أن أفضل منتج هو الذي يختفي خلف هدف المستخدم. لذلك أركّز على <strong>أقل عدد من الخطوات</strong>، و<strong>أوضح واجهة</strong>، و<strong>أسرع تحميل</strong>.</p>
         </div>
         <div class="skills" aria-label="المهارات">
           <span>HTML5</span><span>CSS3</span><span>JavaScript (ES2020)</span>
@@ -630,38 +703,37 @@ h1{margin-bottom:24px}
       <div class="about-cards reveal d1">
         <div class="about-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
-          <div><h3>تطوير واجهات</h3><p>واجهات RTL سريعة، متجاوبة، ومتاحة بلوحة المفاتيح.</p></div>
+          <div><h3 data-i18n="about.card1_title">تطوير واجهات</h3><p data-i18n="about.card1_desc">واجهات RTL سريعة، متجاوبة، ومتاحة بلوحة المفاتيح.</p></div>
         </div>
         <div class="about-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
-          <div><h3>تصميم منتجات</h3><p>من تدفّق الاستخدام إلى نظام تصميم متسق وقابل للتوسّع.</p></div>
+          <div><h3 data-i18n="about.card2_title">تصميم منتجات</h3><p data-i18n="about.card2_desc">من تدفّق الاستخدام إلى نظام تصميم متسق وقابل للتوسّع.</p></div>
         </div>
         <div class="about-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16v2H4z"/></svg>
-          <div><h3>نشر وتوثيق</h3><p>GitHub Pages، PWA، README احترافي، وفحص تلقائي عبر CI.</p></div>
+          <div><h3 data-i18n="about.card3_title">نشر وتوثيق</h3><p data-i18n="about.card3_desc">GitHub Pages، PWA، README احترافي، وفحص تلقائي عبر CI.</p></div>
         </div>
         <div class="about-card">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <div><h3>عمل طويل الأمد</h3><p>أدوات صغيرة تُستخدم يومياً أفضل من مشاريع كبيرة تُنسى.</p></div>
+          <div><h3 data-i18n="about.card4_title">عمل طويل الأمد</h3><p data-i18n="about.card4_desc">أدوات صغيرة تُستخدم يومياً أفضل من مشاريع كبيرة تُنسى.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Contact -->
   <section class="section" id="contact">
     <div class="wrap">
       <div class="contact reveal">
-        <h2>لديك فكرة؟ لنحوّلها إلى نظام.</h2>
-        <p>مفتوح لمشاريع الويب، بناء المنتجات الرقمية، وتحسين الأدوات القائمة. أخبرني بما تحتاجه وسأعود إليك.</p>
+        <h2 data-i18n="contact.title">لديك فكرة؟ لنحوّلها إلى نظام.</h2>
+        <p data-i18n="contact.desc">مفتوح لمشاريع الويب، بناء المنتجات الرقمية، وتحسين الأدوات القائمة. أخبرني بما تحتاجه وسأعود إليك.</p>
         <div class="contact-actions">
           <a class="btn btn-primary" href="mailto:ettouktio@gmail.com?subject=%D9%85%D8%B4%D8%B1%D9%88%D8%B9%20%D8%AC%D8%AF%D9%8A%D8%AF">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            ettouktio@gmail.com
+            <span data-i18n="contact.email">ettouktio@gmail.com</span>
           </a>
           <a class="btn btn-ghost" href="https://github.com/ettouktio" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-            GitHub
+            <span data-i18n="contact.github">GitHub</span>
           </a>
         </div>
       </div>
@@ -678,25 +750,24 @@ h1{margin-bottom:24px}
       <span>© <span id="year">2026</span> Oussama Ettoukti</span>
     </div>
     <nav class="footer-links" aria-label="روابط التذييل">
-      <a href="https://github.com/ettouktio" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:ettouktio@gmail.com">Email</a>
-      <a href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener">مركز اليومية</a>
-      <a href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener">مساحة العمل</a>
+      <a href="https://github.com/ettouktio" target="_blank" rel="noopener" data-i18n="footer.github">GitHub</a>
+      <a href="mailto:ettouktio@gmail.com" data-i18n="footer.email">Email</a>
+      <a href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener" data-i18n="footer.daily_center">مركز اليومية</a>
+      <a href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener" data-i18n="footer.workspace">مساحة العمل</a>
     </nav>
-    <span class="footer-copy">صنع بعناية · Made with care</span>
+    <span class="footer-copy" data-i18n="footer.made_with_care">صنع بعناية · Made with care</span>
   </div>
 </footer>
 
 <script>
 (function () {
   var doc = document;
-  var head = doc.querySelector('.site-header');
+  var header = doc.getElementById('siteHeader');
   var menuBtn = doc.getElementById('menuBtn');
   var nav = doc.getElementById('nav');
 
   function onScroll() {
-    if (window.scrollY > 10) head.style.borderBottomWidth = '3px';
-    else head.style.borderBottomWidth = '2px';
+    if (header) header.classList.toggle('scrolled', window.scrollY > 8);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -711,6 +782,7 @@ h1{margin-bottom:24px}
       a.addEventListener('click', function () {
         nav.classList.remove('open');
         menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.setAttribute('aria-label', 'فتح القائمة');
       });
     });
   }
@@ -727,30 +799,10 @@ h1{margin-bottom:24px}
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach(function (el) { io.observe(el); });
   } else {
     reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-var langSwitcher = doc.getElementById('langSwitcher');
-  if (langSwitcher) {
-    var langBtns = langSwitcher.querySelectorAll('.lang-btn');
-    var currentLang = localStorage.getItem('lang') || 'ar';
-    function setLang(lang) {
-      currentLang = lang;
-      localStorage.setItem('lang', lang);
-      langBtns.forEach(function(btn) {
-        var isActive = btn.dataset.lang === lang;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-pressed', String(isActive));
-      });
-      document.documentElement.lang = lang;
-      document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-    }
-    setLang(currentLang);
-    langBtns.forEach(function(btn) {
-      btn.addEventListener('click', function() { setLang(this.dataset.lang); });
-    });
   }
 })();
 </script>

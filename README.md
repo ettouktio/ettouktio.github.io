@@ -33,7 +33,8 @@
 ## 🧱 التقنيات
 
 - **HTML5 / CSS3 / JavaScript** — بلا أطر عمل أو أدوات بناء.
-- **CSS Custom Properties + Grid/Flexbox** — تصميم داكن متسق ومتجاوب.
+- **CSS Custom Properties + Grid/Flexbox** — نظام ألوان فاتح/داكن متسق ومتجاوب.
+- **ثلاث لغات** — عربي / إنجليزي / فرنسي مع تبديل فوري واتجاه RTL/LTR.
 - **IntersectionObserver** — ظهور تدريجي خفيف مع احترام `prefers-reduced-motion`.
 - **SEO** — Open Graph، Twitter Cards، JSON-LD (`Person`)، sitemap، robots.
 - **إتاحة** — HTML دلالي، `aria-*`، تنقّل بلوحة المفاتيح، ورابط تجاوز.
@@ -43,6 +44,7 @@
 ```text
 ettouktio.github.io/
 ├── index.html            # الصفحة كاملة
+├── i18n.js               # ترجمات AR / EN / FR
 ├── 404.html              # صفحة خطأ مخصصة
 ├── favicon.svg           # الأيقونة
 ├── assets/icons/         # أيقونات PNG + صورة OG
