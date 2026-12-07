@@ -1,35 +1,55 @@
-const CACHE = 'portfolio-v1';
+/* Portfolio service worker — offline after the first visit (cache-first, network updates) */
+const CACHE = 'portfolio-v2';
 const ASSETS = [
-  '/',
+  './',
   'index.html',
   '404.html',
+  'i18n.js',
   'favicon.svg',
-  'assets/icons/apple-touch-icon.png',
+  'site.webmanifest',
+  'robots.txt',
+  'sitemap.xml',
+  'assets/og-cover.png',
+  'assets/daily-command-center.png',
+  'assets/daily-command-center-card.png',
+  'assets/daily-command-center-detail.png',
+  'assets/digital-product-workspace.png',
+  'assets/digital-product-workspace-card.png',
+  'assets/digital-product-workspace-detail.png',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
-  'assets/icons/og-image.png',
-  'manifest.webmanifest',
-  'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap'
+  'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap'
 ];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+self.addEventListener('install', (e) => {
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(ASSETS.map((u) => c.add(u).catch(() => null))))
+      .then(() => self.skipWaiting())
+  );
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
 
-self.addEventListener('fetch', e => {
+self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then(cached => {
-      const fetchPromise = fetch(e.request).then(network => {
-        if (network.ok) caches.open(CACHE).then(c => c.put(e.request, network.clone()));
-        return network;
-      }).catch(() => cached);
-      return cached || fetchPromise;
+    caches.match(e.request).then((cached) => {
+      const network = fetch(e.request)
+        .then((res) => {
+          if (res && res.ok) caches.open(CACHE).then((c) => c.put(e.request, res.clone()));
+          return res;
+        })
+        .catch(() => cached);
+      return cached || network;
     })
   );
 });

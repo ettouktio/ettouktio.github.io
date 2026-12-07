@@ -3,16 +3,16 @@
 > **مطوّر ويب وصانع منتجات رقمية** — أبني أدوات عربية هادئة تعمل في المتصفح دون خادم.
 > Web developer &amp; digital product maker building calm, offline-first tools.
 
-[![Live](https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-4a9a8e?style=flat-square)](https://ettouktio.github.io/)
+[![Live](https://img.shields.io/badge/%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9-%D9%85%D8%A8%D8%A7%D8%B4%D8%B1-16324F?style=flat-square)](https://ettouktio.github.io/)
 [![CI](https://github.com/ettouktio/ettouktio.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/ettouktio/ettouktio.github.io/actions/workflows/ci.yml)
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://ettouktio.github.io/)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/license-MIT-4a9a8e?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-16324F?style=flat-square)
 
 **[🌐 افتح الموقع](https://ettouktio.github.io/)** · **[🐙 GitHub](https://github.com/ettouktio)**
 
-![Preview](assets/icons/og-image.png)
+![Preview](assets/og-cover.png)
 
 ---
 
@@ -43,11 +43,14 @@
 
 ```text
 ettouktio.github.io/
-├── index.html            # الصفحة كاملة
-├── i18n.js               # ترجمات AR / EN / FR
-├── 404.html              # صفحة خطأ مخصصة
-├── favicon.svg           # الأيقونة
-├── assets/icons/         # أيقونات PNG + صورة OG
+├── index.html            # الصفحة كاملة (CSS + JS مضمّنان)
+├── i18n.js               # ترجمات AR / EN / FR لكل نص ظاهر ومساعد
+├── 404.html              # صفحة خطأ ثلاثية اللغات
+├── sw.js                 # Service Worker (تعمل دون اتصال بعد الزيارة الأولى)
+├── site.webmanifest      # PWA manifest
+├── favicon.svg           # الأيقونة (كحلي + أزرق)
+├── assets/               # لقطات المنتجات + og-cover.png
+├── assets/icons/         # أيقونات PNG (192 / 512 / apple-touch)
 ├── robots.txt · sitemap.xml
 ├── LICENSE · .gitignore
 └── .nojekyll

@@ -1,36 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#ff3333"/>
-      <stop offset="100%" style="stop-color:#cc0000"/>
-    </linearGradient>
-    <linearGradient id="blackGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#1a1a1a"/>
-      <stop offset="100%" style="stop-color:#000000"/>
-    </linearGradient>
-  </defs>
-  <!-- Brutalist border - thick black outline -->
-  <rect x="2" y="2" width="96" height="96" fill="none" stroke="#000000" stroke-width="4"/>
-  <!-- Inner offset border (brutalist double border) -->
-  <rect x="6" y="6" width="88" height="88" fill="none" stroke="#000000" stroke-width="2"/>
-  <!-- Red accent corner markers (brutalist style) -->
-  <path d="M10 10 L24 10" stroke="url(#redGrad)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M10 10 L10 24" stroke="url(#redGrad)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M90 10 L76 10" stroke="url(#redGrad)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M90 10 L90 24" stroke="url(#redGrad)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M10 90 L24 90" stroke="url(#redGrad)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M10 90 L10 76" stroke="url(#redGrad)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M90 90 L76 90" stroke="url(#redGrad)" stroke-width="3" stroke-linecap="round"/>
-  <path d="M90 90 L90 76" stroke="url(#redGrad)" stroke-width="3" stroke-linecap="round"/>
-  <!-- Central geometric cube (isometric) - brutalist minimal -->
-  <path d="M50 28 L70 42 L70 70 L50 84 L30 70 L30 42 Z" fill="none" stroke="#000000" stroke-width="3"/>
-  <!-- Inner red accent lines -->
-  <path d="M50 28 L50 56" stroke="url(#redGrad)" stroke-width="2" stroke-linecap="round"/>
-  <path d="M30 42 L50 56" stroke="url(#redGrad)" stroke-width="2" stroke-linecap="round"/>
-  <path d="M70 42 L50 56" stroke="url(#redGrad)" stroke-width="2" stroke-linecap="round"/>
-  <!-- Red center dot -->
-  <circle cx="50" cy="56" r="4" fill="url(#redGrad)"/>
-  <!-- Brutalist offset shadow indicator -->
-  <rect x="54" y="58" width="16" height="16" fill="none" stroke="#000000" stroke-width="2"/>
-  <rect x="58" y="62" width="16" height="16" fill="url(#redGrad)"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Oussama Ettoukti">
+  <rect width="64" height="64" rx="14" fill="#16324F"/>
+  <path d="M32 13 13 22.5 32 32l19-9.5L32 13Z" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M13 33.5 32 43l19-9.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+  <path d="M13 44.5 32 54l19-9.5" fill="none" stroke="#2563EB" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

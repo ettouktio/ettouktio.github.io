@@ -1,12 +1,14 @@
 {
   "name": "اسامة التكتي — مطوّر ويب وصانع منتجات رقمية",
   "short_name": "اسامة التكتي",
-  "description": "أبني أنظمة ويب هادئة وسريعة تعمل دون اتصال — أدوات عربية للعبادة والإنتاجية والمنتجات الرقمية.",
+  "description": "مطوّر ويب وصانع منتجات رقمية. أبني أدوات عربية بسيطة وسريعة تعمل دون حسابات أو تتبّع — مركز اليومية ومساحة العمل الرقمية.",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#0a0f1a",
-  "theme_color": "#0a0f1a",
-  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "orientation": "any",
   "icons": [
     {
       "src": "assets/icons/icon-192.png",
