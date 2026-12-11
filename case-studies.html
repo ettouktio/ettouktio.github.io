@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-title-key="page.cs.title" data-desc-key="page.cs.desc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دراسات الحالة — اسامة التكتي</title>
+<meta name="description" content="منتجان منشوران يعملان دون اتصال، محكيّان عبر الدور والقيود والعملية والبدائل والقرارات والنتائج.">
+<meta name="author" content="Oussama Ettoukti">
+<meta name="theme-color" id="themeColor" content="#FFFFFF">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ettouktio.github.io/case-studies.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Case studies — Oussama Ettoukti">
+<meta property="og:description" content="Two shipped offline-first products, told through role, constraints, process, alternatives, decisions and outcomes.">
+<meta property="og:url" content="https://ettouktio.github.io/case-studies.html">
+<meta property="og:image" content="https://ettouktio.github.io/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+
+<script>
+/* Early boot: saved language + resolved theme before first paint */
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try {
+    var l = localStorage.getItem('lang');
+    if (l === 'en' || l === 'fr') { d.lang = l; d.dir = 'ltr'; }
+  } catch (e) {}
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  var dark = t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  d.setAttribute('data-theme', dark ? 'dark' : 'light');
+  d.style.colorScheme = dark ? 'dark' : 'light';
+  var m = document.getElementById('themeColor');
+  if (m) m.setAttribute('content', dark ? '#0B1220' : '#FFFFFF');
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" media="print" onload="this.media=&#39;all&#39;;this.onload=null">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="assets/case-study.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip.link">تجاوز إلى المحتوى</a>
+
+<header class="site-header" id="siteHeader" role="banner">
+  <div class="header-inner">
+    <a class="brand" href="index.html#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>اسامة التكتي</strong>
+        <small>Oussama Ettoukti</small>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="التنقل الرئيسي" data-i18n-aria="nav.aria">
+      <a href="index.html#work" data-i18n="nav.work">الأعمال</a>
+      <a href="index.html#method" data-i18n="nav.method">المنهجية</a>
+      <a href="index.html#about" data-i18n="nav.about">عنّي</a>
+      <a href="case-studies.html" aria-current="page" data-i18n="nav.cases">دراسات الحالة</a>
+      <a href="index.html#contact" data-i18n="nav.contact">تواصل</a>
+      <div class="nav-lang lang-switcher" role="group" aria-label="اختيار اللغة" data-i18n-aria="lang.aria">
+        <button class="lang-btn" type="button" data-lang="ar" aria-pressed="true">AR</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="تبديل الوضع الفاتح والداكن" data-i18n-aria="theme.toggle">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <div class="lang-switcher" role="group" aria-label="اختيار اللغة" data-i18n-aria="lang.aria">
+        <button class="lang-btn" type="button" data-lang="ar" aria-pressed="true">AR</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button class="lang-btn" type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="فتح القائمة" data-i18n-aria="menu.open">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <line class="bar bar-1" x1="4" y1="7" x2="20" y2="7"/>
+          <line class="bar bar-2" x1="4" y1="12" x2="20" y2="12"/>
+          <line class="bar bar-3" x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= CASE STUDY 01 — DAILY COMMAND CENTER ================= -->
+  <section class="cs-hero" id="daily-command-center" aria-labelledby="dccTitle">
+    <div class="wrap">
+      <div class="cs-hero-grid">
+        <div>
+          <span class="cs-kicker" data-i18n="cs1.kicker">دراسة الحالة 01 — تطبيق إنتاجية PWA</span>
+          <h1 class="cs-title" id="dccTitle" data-i18n="cs1.title">مركز اليومية</h1>
+          <p class="cs-sub" data-i18n="cs1.sub">نظام واحد هادئ ليومك.</p>
+          <p class="cs-lede" data-i18n="cs1.lede">نظام تشغيل يومي في ملف واحد يجمع العبادات والعادات والمهام والتركيز والأهداف في لوحة واحدة هادئة — يعمل دون اتصال، بثلاث لغات، وخاص افتراضياً.</p>
+
+          <dl class="cs-meta">
+            <div><dt data-i18n="cs.role">الدور</dt><dd data-i18n="cs1.role_v">تصميم المنتج · الواجهة · المحتوى · النشر</dd></div>
+            <div><dt data-i18n="cs.timeline">المدة</dt><dd data-i18n="cs1.time_v">2026</dd></div>
+            <div><dt data-i18n="cs.platform">المنصة</dt><dd data-i18n="cs1.platform_v">ويب · ملف HTML واحد · PWA</dd></div>
+            <div><dt data-i18n="cs.status">الحالة</dt><dd data-i18n="cs1.status_v">مباشر</dd></div>
+          </dl>
+
+          <div class="cs-actions">
+            <a class="btn btn-primary" href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener">
+              <span data-i18n="cs.live">عرض مباشر</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ettouktio/oussama-daily-command-center" target="_blank" rel="noopener" data-i18n="cs.source">الكود على GitHub</a>
+            <a class="btn btn-ghost" href="showreel.html" data-i18n="cs.showreel">عرض الحركة</a>
+          </div>
+        </div>
+
+        <figure class="cs-media-hero">
+          <img src="assets/daily-command-center.png" alt="واجهة «اليوم» في مركز اليومية" data-i18n-alt="cs1.heroAlt" width="1200" height="630" fetchpriority="high">
+          <figcaption data-i18n="cs1.heroCap">واجهة اليوم: نتيجة يومية واحدة، خمس صلوات، خمس عادات، والمهمة التالية.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-note" style="margin-top:26px">
+        <p data-i18n="cs.note_ref"><strong>ملاحظة مرجعية.</strong> لم يتوفر ملف reference.webp ولا فيديو المرجع المرفقان بالطلب في مساحة العمل هذه. يتبع التكوين بنية الطلب وهوية الموقع الحالية، لذا ليس نسخة مطابقة بالبكسل للمرجع.</p>
+        <p data-i18n="cs.note_facts" style="margin-top:8px"><strong>حقائق فقط.</strong> الأسماء والميزات والأرقام في هذه الصفحة تأتي من الملفات المنشورة وREADME الخاص بها. لا تُختلق اقتباسات عملاء أو تصنيفات أو شعارات شركاء أو أرقام استخدام.</p>
+      </div>
+    </div>
+  </section>
+
+  <article class="cs-article" aria-labelledby="dccGlance">
+    <div class="wrap">
+      <nav class="cs-jump" aria-label="محتويات دراسة الحالة" data-i18n-aria="cs.contents">
+        <a href="#dcc-glance" data-i18n="cs.jump.glance">نظرة سريعة</a>
+        <a href="#dcc-credits" data-i18n="cs.jump.credits">الاعتمادات</a>
+        <a href="#dcc-process" data-i18n="cs.jump.process">العملية</a>
+        <a href="#dcc-alt" data-i18n="cs.jump.alternatives">البدائل</a>
+        <a href="#dcc-dec" data-i18n="cs.jump.decisions">القرارات</a>
+        <a href="#dcc-out" data-i18n="cs.jump.outcomes">النتائج</a>
+        <a href="#dcc-les" data-i18n="cs.jump.lessons">الدروس</a>
+      </nav>
+
+      <section id="dcc-glance" style="margin-top:34px">
+        <div class="cs-article-head">
+          <h2 class="cs-h2" id="dccGlance" data-i18n="cs.constraints">الطلب والقيود</h2>
+          <p class="cs-lead" data-i18n="cs1.glanceP">كان المطلوب إعادة بناء النسخة الأولى العاملة إلى دورة يومية أهدأ وأسرع، دون المساس بالبيانات التي أدخلها المستخدم.</p>
+        </div>
+        <ul class="cs-list">
+          <li data-i18n="cs1.c1"><strong>ملف ثابت واحد.</strong> HTML وCSS وJavaScript في index.html واحد يعمل على GitHub Pages دون خطوة بناء.</li>
+          <li data-i18n="cs1.c2"><strong>بلا خادم.</strong> كل سجل يعيش في localStorage؛ لا شيء يغادر الجهاز والتطبيق يعمل دون اتصال.</li>
+          <li data-i18n="cs1.c3"><strong>أمان الترحيل.</strong> بيانات النسخة الأولى (oussama_command_v1) لا تُمحى أبداً؛ تُنسخ إلى dcc_v2 عند أول تحميل.</li>
+          <li data-i18n="cs1.c4"><strong>ثلاث لغات + RTL.</strong> العربية والإنجليزية والفرنسية تتشارك تخطيطاً واحداً، باتجاه صحيح لا كمرآة لاحقة.</li>
+        </ul>
+      </section>
+
+      <section id="dcc-credits" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.credits">الدور والاعتمادات</h2>
+        <p class="cs-p" data-i18n="cs1.creditsP">مشروع فردي. اتجاه المنتج، تصميم الواجهة، هندسة الواجهة الأمامية، المحتوى والنشر بواسطة أسامة التكتي. بلا مكتبات خارجية أو واجهات API أو تحليلات.</p>
+      </section>
+
+      <section id="dcc-process" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.process">العملية</h2>
+        <ol class="cs-num">
+          <li data-i18n="cs1.step1"><strong>التدقيق.</strong> أعدت بناء مسار النسخة الأولى شاشة بشاشة وسجّلت كل عيب ملموس في جدول تدقيق — أوقات مقصوصة، نموذج إضافة مهام معطّل، ونتيجة تتوقف عند 100 بدل 120.</li>
+          <li data-i18n="cs1.step2"><strong>النموذج.</strong> عرّفت اليوم كأربعة مدخلات مرجّحة (العبادات 40، العادات 30، المهام 20، التركيز 10) وأسبوع من الاثنين إلى الأحد.</li>
+          <li data-i18n="cs1.step3"><strong>النظام.</strong> استبدلت الألوان العشوائية برموز تصميم ومجموعة مكوّنات واحدة، ثم أعدت بناء الأقسام السبعة.</li>
+          <li data-i18n="cs1.step4"><strong>البناء.</strong> كتبت تطبيقاً في ملف واحد بتوجيه hash وأحداث مفوّضة ومؤقّت يصمد بعد إعادة التحميل.</li>
+          <li data-i18n="cs1.step5"><strong>التحقق.</strong> اختبرت كل تفاعل في المتصفح، وفحصت الصياغة وتطابق الترجمات، ثم نشرت على GitHub Pages.</li>
+        </ol>
+      </section>
+
+      <section id="dcc-alt" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.alternatives">البدائل المدروسة</h2>
+        <div class="cs-alt">
+          <div class="cs-card"><span class="verdict" data-i18n="cs.rejected">مرفوض</span><p data-i18n="cs1.alt1"><strong>React + مكتبة مكوّنات.</strong> رُفض: خطوة بناء واعتماديات تكسر وعد الملف الواحد والعمل دون اتصال.</p></div>
+          <div class="cs-card"><span class="verdict" data-i18n="cs.rejected">مرفوض</span><p data-i18n="cs1.alt2"><strong>خادم + حسابات.</strong> رُفض: قيمة المنتج في بيانات محلية خاصة؛ الخادم يضيف كلفة ومخاطرة وجدار تسجيل دخول.</p></div>
+          <div class="cs-card"><span class="verdict" data-i18n="cs.rejected">مرفوض</span><p data-i18n="cs1.alt3"><strong>صفحة لكل وحدة.</strong> رُفض: الدورة اليومية تعبر الوحدات؛ لوحة واحدة بتوجيه hash تُبقي النتيجة ظاهرة.</p></div>
+        </div>
+      </section>
+
+      <section id="dcc-dec" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.decisions">قرارات رئيسية، مع تعليقات</h2>
+        <div class="cs-grid3">
+          <div class="cs-card"><span class="idx">01</span><p data-i18n="cs1.dec1"><strong>نتيجة مرجّحة، لا قائمة مهام.</strong> العبادات (الصلوات/5 × 40) + العادات (العادات/5 × 30) + المهام (المنجزة/الكل × 20) + التركيز (دقائق بحد 120 /120 × 10)، بتقريب لأعلى عند .5. رقم واحد يجيب: «كيف كان يومي؟»</p></div>
+          <div class="cs-card"><span class="idx">02</span><p data-i18n="cs1.dec2"><strong>لمستان، لا نموذج.</strong> كل صلاة من الخمس وكل عادة من الخمس زر تبديل واحد مع تأكيد حفظ فوري، فتكلف روتين الصباح ثواني.</p></div>
+          <div class="cs-card"><span class="idx">03</span><p data-i18n="cs1.dec3"><strong>مؤقّت يصمد بعد إعادة التحميل.</strong> تُحفظ الثواني المتبقية؛ يبدأ الأسبوع يوم الاثنين؛ وتلخّص الإحصاءات آخر سبعة أيام مقابل هدف تركيز 120 دقيقة.</p></div>
+        </div>
+
+        <figure class="cs-figure">
+          <img src="assets/daily-command-center-detail.png" alt="تفاصيل واجهة مركز اليومية" loading="lazy" width="1000" height="563">
+          <figcaption><span class="fig-no" data-i18n="cs.fig">شكل</span><span data-i18n="cs1.fig1cap">واجهة اليوم تدمج العبادات والعادات والمهام في نتيجة واحدة من 0 إلى 100.</span></figcaption>
+        </figure>
+        <ol class="cs-annot">
+          <li data-i18n="cs1.f1a1"><strong>المشكلة:</strong> النسخة الأولى بدّدت اليوم على شاشات منفصلة ولم تعطِ إجابة واحدة في الأعلى.</li>
+          <li data-i18n="cs1.f1a2"><strong>التغيير:</strong> نتيجة مرجّحة بأربعة مدخلات ظاهرة، فيظهر الضعف بنظرة واحدة.</li>
+          <li data-i18n="cs1.f1a3"><strong>النتيجة:</strong> فحص الصباح يستغرق ثواني بدل التمرير في كل قائمة.</li>
+        </ol>
+
+        <figure class="cs-figure">
+          <img src="assets/daily-command-center-card.png" alt="شبكتا الصلوات والعادات ومؤقّت التركيز" loading="lazy" width="600" height="375">
+          <figcaption><span class="fig-no" data-i18n="cs.fig">شكل</span><span data-i18n="cs1.fig2cap">شبكتا الصلوات والعادات، ومؤقّت التركيز الذي يبقى محفوظاً.</span></figcaption>
+        </figure>
+        <ol class="cs-annot">
+          <li data-i18n="cs1.f2a1"><strong>المشكلة:</strong> بدا تسجيل الصلوات والعادات كنموذج طويل؛ وكانت الجلسات تُفقد عند التحديث.</li>
+          <li data-i18n="cs1.f2a2"><strong>التغيير:</strong> أزرار تبديل بلمسة واحدة مع تأكيد فوري وحالة مؤقّت محفوظة.</li>
+        </ol>
+      </section>
+
+      <section id="dcc-out" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.outcomes">النتائج</h2>
+        <div class="cs-outcome">
+          <h3><span class="badge badge-observed" data-i18n="cs.observed">مُلاحَظ</span></h3>
+          <ul>
+            <li data-i18n="cs1.obs1">نُشر ويعمل مباشرة على GitHub Pages كمستند HTML واحد.</li>
+            <li data-i18n="cs1.obs2">سبعة أقسام وثلاث لغات تحققت في المتصفح؛ وكل عيب من النسخة الأولى مسجّل في جدول التدقيق أُصلح ووُثّق.</li>
+            <li data-i18n="cs1.obs3">الترحيل يترك بيانات النسخة الأولى سليمة وينسخها إلى dcc_v2. لا تحليلات ولا حسابات ولا اتصالات شبكية بالتصميم.</li>
+          </ul>
+        </div>
+        <div class="cs-outcome expected">
+          <h3><span class="badge badge-expected" data-i18n="cs.expected">متوقع — غير مُقاس</span></h3>
+          <ul>
+            <li data-i18n="cs1.exp1">يُتوقع أن يتحسن الاستمرار والإنجاز بنتيجة يومية ظاهرة، لكن لا تُجمع بيانات استخدام، لذلك لا يُدّعى أي رقم.</li>
+            <li data-i18n="cs1.exp2">المزامنة بين الأجهزة فكرة مقترحة فقط؛ المنتج المنشور محلي أولاً.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="dcc-les" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.lessons">الدروس</h2>
+        <ol class="cs-num">
+          <li data-i18n="cs1.les1"><strong>الملف الواحد قيد يفرض الأولوية</strong> — كل ميزة يجب أن تبرّر حجمها.</li>
+          <li data-i18n="cs1.les2"><strong>الترحيل ميزة:</strong> الحفاظ على بيانات النسخة الأولى كان أهم من نموذج بيانات نظيف.</li>
+          <li data-i18n="cs1.les3"><strong>صيغة النتيجة قرار منتج،</strong> لا تفصيل رياضي؛ إنها تقول للمستخدم لأي شيء هذا اليوم.</li>
+        </ol>
+      </section>
+
+      <div class="cs-cta">
+        <div>
+          <h3 data-i18n="cs.next">دراسة الحالة التالية</h3>
+          <p data-i18n="cs2.title">مساحة العمل الرقمية</p>
+        </div>
+        <a class="btn btn-ghost" href="#digital-product-workspace">
+          <span data-i18n="cs2.title">مساحة العمل الرقمية</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <!-- ================= CASE STUDY 02 — DIGITAL PRODUCT WORKSPACE ================= -->
+  <section class="cs-hero" id="digital-product-workspace" aria-labelledby="dpwTitle">
+    <div class="wrap">
+      <div class="cs-hero-grid">
+        <div>
+          <span class="cs-kicker" data-i18n="cs2.kicker">دراسة الحالة 02 — تطبيق أعمال PWA</span>
+          <h2 class="cs-title" id="dpwTitle" data-i18n="cs2.title">مساحة العمل الرقمية</h2>
+          <p class="cs-sub" data-i18n="cs2.sub">من الفكرة إلى أول بيع.</p>
+          <p class="cs-lede" data-i18n="cs2.lede">مساحة عمل موجّهة لصانعي المنتجات الرقمية: 32 فكرة منتج، أداة تقييم من 25 نقطة، 17 نموذجاً، خطة بناء 30 يوماً، خطة تسويق 90 يوماً، وقائمة إطلاق من 28 خطوة.</p>
+
+          <dl class="cs-meta">
+            <div><dt data-i18n="cs.role">الدور</dt><dd data-i18n="cs2.role_v">تصميم المنتج · الواجهة · المحتوى · النشر</dd></div>
+            <div><dt data-i18n="cs.timeline">المدة</dt><dd data-i18n="cs2.time_v">2026</dd></div>
+            <div><dt data-i18n="cs.platform">المنصة</dt><dd data-i18n="cs2.platform_v">ويب · ملف HTML واحد · PWA</dd></div>
+            <div><dt data-i18n="cs.status">الحالة</dt><dd data-i18n="cs2.status_v">مباشر</dd></div>
+          </dl>
+
+          <div class="cs-actions">
+            <a class="btn btn-primary" href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener">
+              <span data-i18n="cs.live">عرض مباشر</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ettouktio/digital-product-workspace" target="_blank" rel="noopener" data-i18n="cs.source">الكود على GitHub</a>
+            <a class="btn btn-ghost" href="index.html#work" data-i18n="cs.all_work">كل الأعمال</a>
+          </div>
+        </div>
+
+        <figure class="cs-media-hero">
+          <img src="assets/digital-product-workspace.png" alt="لوحة مساحة العمل الرقمية" data-i18n-alt="cs2.heroAlt" width="1200" height="630">
+          <figcaption data-i18n="cs2.heroCap">تحوّل المساحة الفكرة والتقييم والبناء والتسويق والمبيعات إلى مسار واحد موجّه.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <article class="cs-article" aria-labelledby="dpwGlance">
+    <div class="wrap">
+      <nav class="cs-jump" aria-label="محتويات دراسة الحالة" data-i18n-aria="cs.contents">
+        <a href="#dpw-glance" data-i18n="cs.jump.glance">نظرة سريعة</a>
+        <a href="#dpw-credits" data-i18n="cs.jump.credits">الاعتمادات</a>
+        <a href="#dpw-process" data-i18n="cs.jump.process">العملية</a>
+        <a href="#dpw-alt" data-i18n="cs.jump.alternatives">البدائل</a>
+        <a href="#dpw-dec" data-i18n="cs.jump.decisions">القرارات</a>
+        <a href="#dpw-out" data-i18n="cs.jump.outcomes">النتائج</a>
+        <a href="#dpw-les" data-i18n="cs.jump.lessons">الدروس</a>
+      </nav>
+
+      <section id="dpw-glance" style="margin-top:34px">
+        <div class="cs-article-head">
+          <h3 class="cs-h2" id="dpwGlance" data-i18n="cs.constraints">الطلب والقيود</h3>
+          <p class="cs-lead" data-i18n="cs2.glanceP">كان المطلوب تحويل رحلة طويلة مليئة بالنصائح إلى مساحة يستطيع الصانع العمل فيها كل يوم.</p>
+        </div>
+        <ul class="cs-list">
+          <li data-i18n="cs2.c1"><strong>ملف ثابت واحد.</strong> بلا خطوة بناء وبلا خادم؛ المساحة تعمل من GitHub Pages.</li>
+          <li data-i18n="cs2.c2"><strong>محلي أولاً.</strong> localStorage فقط؛ بلا حساب ولا مزامنة ولا تتبّع.</li>
+          <li data-i18n="cs2.c3"><strong>غني بالمحتوى لكن مقروء.</strong> 32 فكرة و17 نموذجاً وخطط 90 يوماً و28 خطوة إطلاق يجب أن تبقى قابلة للمسح السريع.</li>
+          <li data-i18n="cs2.c4"><strong>لغة تصميم واحدة.</strong> كحلي، طباعة مضبوطة، ولون تمييز واحد، بكثافة تكفي للاستخدام اليومي.</li>
+        </ul>
+      </section>
+
+      <section id="dpw-credits" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.credits">الدور والاعتمادات</h2>
+        <p class="cs-p" data-i18n="cs2.creditsP">مشروع فردي. بنية المنتج، الواجهة، الواجهة الأمامية والمحتوى بواسطة أسامة التكتي. الأطر ونماذج النصوص أصلية.</p>
+      </section>
+
+      <section id="dpw-process" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.process">العملية</h2>
+        <ol class="cs-num">
+          <li data-i18n="cs2.step1"><strong>رسم الرحلة.</strong> فكرة → تقييم → بناء → تسويق → مبيعات.</li>
+          <li data-i18n="cs2.step2"><strong>تحويل كل مرحلة إلى أداة،</strong> لا إلى صفحة نصائح.</li>
+          <li data-i18n="cs2.step3"><strong>تصميم نظام كثيف لكن هادئ:</strong> شبكة واحدة، مقياس طباعي واحد، لون تمييز واحد.</li>
+          <li data-i18n="cs2.step4"><strong>البناء محلياً أولاً</strong> بحفظ محلي وقوائم قابلة للطباعة.</li>
+          <li data-i18n="cs2.step5"><strong>التحقق والنشر</strong> على GitHub Pages.</li>
+        </ol>
+      </section>
+
+      <section id="dpw-alt" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.alternatives">البدائل المدروسة</h2>
+        <div class="cs-alt">
+          <div class="cs-card"><span class="verdict" data-i18n="cs.rejected">مرفوض</span><p data-i18n="cs2.alt1"><strong>دورة أو دليل طويل.</strong> رُفض: الصانع يحتاج مساحة يتصرف فيها، لا مزيداً من القراءة.</p></div>
+          <div class="cs-card"><span class="verdict" data-i18n="cs.rejected">مرفوض</span><p data-i18n="cs2.alt2"><strong>قالب جدول بيانات.</strong> رُفض: بلا توجيه ولا تقدّم ولا واجهة دون اتصال.</p></div>
+          <div class="cs-card"><span class="verdict" data-i18n="cs.rejected">مرفوض</span><p data-i18n="cs2.alt3"><strong>لوحة SaaS.</strong> رُفض: الحسابات والخوادم تناقض وعد العمل دون اتصال والخصوصية.</p></div>
+        </div>
+      </section>
+
+      <section id="dpw-dec" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.decisions">قرارات رئيسية، مع تعليقات</h2>
+        <div class="cs-grid3">
+          <div class="cs-card"><span class="idx">01</span><p data-i18n="cs2.dec1"><strong>قيّم قبل أن تبني.</strong> تقييم من 25 نقطة يحوّل فكرة غامضة إلى قرار قابل للمقارنة.</p></div>
+          <div class="cs-card"><span class="idx">02</span><p data-i18n="cs2.dec2"><strong>الخطط كقوائم تحقق.</strong> خطة البناء 30 يوماً وخطة التسويق 90 يوماً قابلة للتحديد، لا نصوص تُقرأ فقط.</p></div>
+          <div class="cs-card"><span class="idx">03</span><p data-i18n="cs2.dec3"><strong>بوابة إطلاق واحدة.</strong> 28 خطوة مع 12 فحصاً قبل الإطلاق تجعل «الانتهاء» واضحاً.</p></div>
+        </div>
+
+        <figure class="cs-figure">
+          <img src="assets/digital-product-workspace-detail.png" alt="مرحلة الفكرة والتقييم في مساحة العمل الرقمية" loading="lazy" width="1000" height="563">
+          <figcaption><span class="fig-no" data-i18n="cs.fig">شكل</span><span data-i18n="cs2.fig1cap">مرحلة الفكرة والتقييم: نتيجة من 25 نقطة بدل حدس غامض.</span></figcaption>
+        </figure>
+        <ol class="cs-annot">
+          <li data-i18n="cs2.f1a1"><strong>المشكلة:</strong> يجمع الصانعون الأفكار لكنهم نادراً ما يقارنونها.</li>
+          <li data-i18n="cs2.f1a2"><strong>التغيير:</strong> شاشة تقييم واحدة ترتّب الأفكار وفق المعايير نفسها.</li>
+          <li data-i18n="cs2.f1a3"><strong>النتيجة:</strong> الخطوة التالية قرار، لا مجلد ملاحظات آخر.</li>
+        </ol>
+
+        <figure class="cs-figure">
+          <img src="assets/digital-product-workspace-card.png" alt="خطة البناء وقائمة الإطلاق في مساحة العمل الرقمية" loading="lazy" width="600" height="375">
+          <figcaption><span class="fig-no" data-i18n="cs.fig">شكل</span><span data-i18n="cs2.fig2cap">البناء والإطلاق: خطة 30 يوماً وقائمة إطلاق من 28 خطوة.</span></figcaption>
+        </figure>
+        <ol class="cs-annot">
+          <li data-i18n="cs2.f2a1"><strong>المشكلة:</strong> عاشت خطط التخطيط والإطلاق في مستندات منفصلة.</li>
+          <li data-i18n="cs2.f2a2"><strong>التغيير:</strong> خطط قابلة للتحديد مع بوابة ما قبل إطلاق ظاهرة.</li>
+        </ol>
+      </section>
+
+      <section id="dpw-out" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.outcomes">النتائج</h2>
+        <div class="cs-outcome">
+          <h3><span class="badge badge-observed" data-i18n="cs.observed">مُلاحَظ</span></h3>
+          <ul>
+            <li data-i18n="cs2.obs1">نُشر ويعمل؛ كل الأدوات الأساسية تعمل دون اتصال في المتصفح.</li>
+            <li data-i18n="cs2.obs2">32 فكرة و17 نموذجاً وخطط 30/90 يوماً وقائمة إطلاق من 28 خطوة مضمنة.</li>
+            <li data-i18n="cs2.obs3">بلا تحليلات أو حسابات بالتصميم.</li>
+          </ul>
+        </div>
+        <div class="cs-outcome expected">
+          <h3><span class="badge badge-expected" data-i18n="cs.expected">متوقع — غير مُقاس</span></h3>
+          <ul>
+            <li data-i18n="cs2.exp1">يُتوقع أن تختصر المساحة حلقة الفكرة إلى الإطلاق، لكن لا تُجمع بيانات مجموعات، لذلك لا تُدّعى أي نسبة.</li>
+            <li data-i18n="cs2.exp2">تعاون الفريق فكرة مقترحة فقط؛ المنتج المنشور لفرد واحد ومحلي أولاً.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="dpw-les" style="margin-top:44px">
+        <h2 class="cs-h2" data-i18n="cs.lessons">الدروس</h2>
+        <ol class="cs-num">
+          <li data-i18n="cs2.les1"><strong>النموذج مفيد فقط عندما يُربط بقرار.</strong></li>
+          <li data-i18n="cs2.les2"><strong>الكثافة تحتاج إيقاعاً:</strong> التباعد والمقياس الطباعي يفعلان للاستخدام أكثر من ميزات إضافية.</li>
+          <li data-i18n="cs2.les3"><strong>العمل دون اتصال يغيّر المنتج:</strong> كل ميزة يجب أن تعمل بلا خادم.</li>
+        </ol>
+      </section>
+
+      <div class="cs-cta">
+        <div>
+          <h3 data-i18n="cs.all_work">كل الأعمال</h3>
+          <p data-i18n="cs.back">العودة إلى الملف الشخصي</p>
+        </div>
+        <a class="btn btn-ghost" href="index.html#work">
+          <span data-i18n="cs.back">العودة إلى الملف الشخصي</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </span>
+      <span>© <span id="year">2026</span> Oussama Ettoukti</span>
+    </div>
+    <nav class="footer-links" aria-label="روابط التذييل" data-i18n-aria="footer.aria">
+      <a href="https://github.com/ettouktio" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:ettouktio@gmail.com?subject=New%20Project" data-i18n="footer.email">البريد الإلكتروني</a>
+      <a href="case-studies.html" data-i18n="nav.cases">دراسات الحالة</a>
+      <a href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener" data-i18n="footer.daily_center">مركز اليومية</a>
+      <a href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener" data-i18n="footer.workspace">مساحة العمل الرقمية</a>
+    </nav>
+    <span class="footer-note" data-i18n="footer.made_with_care">صنع بعناية</span>
+  </div>
+</footer>
+
+<script src="assets/case-i18n-en.js"></script>
+<script src="assets/case-i18n-fr.js"></script>
+<script src="assets/case-app.js"></script>
+</body>
+</html>

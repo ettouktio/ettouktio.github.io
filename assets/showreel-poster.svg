@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="posterTitle posterDesc">
+  <title id="posterTitle">Daily Command Center — motion showreel poster</title>
+  <desc id="posterDesc">Navy poster with the Daily Command Center wordmark in Latin and Arabic, an accent rule and the project URL.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#111C2E"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#2563EB" stop-opacity=".30"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0v80" fill="none" stroke="#FFFFFF" stroke-opacity=".045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+
+  <g fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="1.5">
+    <rect x="56" y="56" width="1488" height="788" rx="28"/>
+  </g>
+
+  <g font-family="'Space Grotesk', 'Segoe UI', Arial, sans-serif">
+    <text x="120" y="150" fill="#93C5FD" font-size="22" font-weight="600" letter-spacing="6">MOTION SHOWREEL · 2026</text>
+
+    <text x="120" y="392" fill="#FFFFFF" font-size="132" font-weight="700" letter-spacing="-5">Daily Command</text>
+    <text x="120" y="514" fill="#FFFFFF" font-size="132" font-weight="700" letter-spacing="-5">Center</text>
+
+    <rect x="120" y="566" width="220" height="6" rx="3" fill="#2563EB"/>
+
+    <text x="120" y="678" fill="#93C5FD" font-size="94" font-weight="700" font-family="'Tajawal', 'Segoe UI', Arial, sans-serif" direction="rtl" text-anchor="start">مركز اليومية</text>
+
+    <text x="120" y="746" fill="#CBD5E1" font-size="28">One calm system for the day — prayers, habits, tasks, focus.</text>
+
+    <text x="120" y="800" fill="#64748B" font-size="22" letter-spacing="3">BY OUSSAMA ETTOUKTI</text>
+  </g>
+
+  <text x="1480" y="800" text-anchor="end" fill="#FFFFFF" fill-opacity=".55" font-family="'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="20" letter-spacing="2">ETTOUKTIO.GITHUB.IO</text>
+</svg>

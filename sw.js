@@ -1,15 +1,22 @@
 /* Portfolio service worker — offline after the first visit (cache-first, network updates) */
-const CACHE = 'portfolio-v2';
+const CACHE = 'portfolio-v3';
 const ASSETS = [
   './',
   'index.html',
   '404.html',
+  'case-studies.html',
+  'showreel.html',
+  'assets/case-study.css',
   'i18n.js',
+  'assets/case-app.js',
+  'assets/case-i18n-en.js',
+  'assets/case-i18n-fr.js',
   'favicon.svg',
   'site.webmanifest',
   'robots.txt',
   'sitemap.xml',
   'assets/og-cover.png',
+  'assets/showreel-poster.svg',
   'assets/daily-command-center.png',
   'assets/daily-command-center-card.png',
   'assets/daily-command-center-detail.png',

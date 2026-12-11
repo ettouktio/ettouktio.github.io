@@ -13,6 +13,7 @@
       'nav.work': 'الأعمال',
       'nav.method': 'المنهجية',
       'nav.about': 'عنّي',
+      'nav.cases': 'دراسات الحالة',
       'nav.contact': 'تواصل',
       'lang.aria': 'اختيار اللغة',
       'theme.toggle': 'تبديل الوضع الفاتح والداكن',
@@ -56,6 +57,7 @@
       'work.p2_alt': 'لقطة شاشة من تطبيق مساحة العمل الرقمية',
       'work.live_demo': 'عرض مباشر',
       'work.source_code': 'الكود على GitHub',
+      'work.case_study': 'دراسة الحالة',
 
       'method.label': 'HOW I BUILD',
       'method.title': 'المنهجية قبل الأدوات',
@@ -116,6 +118,7 @@
       'nav.work': 'Work',
       'nav.method': 'Method',
       'nav.about': 'About',
+      'nav.cases': 'Case studies',
       'nav.contact': 'Contact',
       'lang.aria': 'Choose language',
       'theme.toggle': 'Toggle light and dark theme',
@@ -159,6 +162,7 @@
       'work.p2_alt': 'Screenshot of the Digital Product Workspace dashboard',
       'work.live_demo': 'Live Demo',
       'work.source_code': 'Code on GitHub',
+      'work.case_study': 'Read the case study',
 
       'method.label': 'HOW I BUILD',
       'method.title': 'Method before tools',
@@ -220,6 +224,7 @@
       'nav.work': 'Travaux',
       'nav.method': 'Méthode',
       'nav.about': 'À propos',
+      'nav.cases': 'Études de cas',
       'nav.contact': 'Contact',
       'lang.aria': 'Choisir la langue',
       'theme.toggle': 'Basculer thème clair et sombre',
@@ -263,6 +268,7 @@
       'work.p2_alt': 'Capture d’écran de l’application Digital Product Workspace',
       'work.live_demo': 'Démo en ligne',
       'work.source_code': 'Code sur GitHub',
+      'work.case_study': 'Lire l’étude de cas',
 
       'method.label': 'MA MÉTHODE',
       'method.title': 'La méthode avant les outils',
