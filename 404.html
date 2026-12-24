@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" id="themeColor" content="#FAF7F7">
+<meta name="theme-color" id="themeColor" content="#FFFFFF">
 <meta name="color-scheme" content="light dark">
 <title>الصفحة غير موجودة — اسامة التكتي</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -24,7 +24,7 @@
   d.setAttribute('data-theme', dark ? 'dark' : 'light');
   d.style.colorScheme = dark ? 'dark' : 'light';
   var m = document.getElementById('themeColor');
-  if (m) m.setAttribute('content', dark ? '#0A0A0B' : '#FAF7F7');
+  if (m) m.setAttribute('content', dark ? '#0B1220' : '#FFFFFF');
 })();
 </script>
 
@@ -35,12 +35,12 @@
 
 <style>
 :root{
-  --bg:#FAF7F7;--bg-soft:#F4EEEE;--surface:#FFFFFF;--surface-2:#F5EFEF;
-  --ink:#171214;--ink-soft:#3B3235;--muted:#7C6F72;
-  --line:#EADFDF;--line-strong:#D8C9CA;
-  --brand:#1A1214;--accent:#D63438;--accent-strong:#B3262B;--accent-soft:#FBEEEF;
+  --bg:#FFFFFF;--bg-soft:#F8FAFC;--surface:#FFFFFF;--surface-2:#F1F5F9;
+  --ink:#0F172A;--ink-soft:#334155;--muted:#64748B;
+  --line:#E2E8F0;--line-strong:#CBD5E1;
+  --brand:#16324F;--accent:#2563EB;--accent-strong:#1D4ED8;--accent-soft:#EFF6FF;
   --on-accent:#FFFFFF;--success:#059669;
-  --header-bg:rgba(250,247,247,.88);
+  --header-bg:rgba(255,255,255,.88);
   --shadow-1:0 1px 2px rgba(15,23,42,.06);
   --shadow-2:0 24px 52px -28px rgba(15,23,42,.10);
   --radius-lg:22px;--radius-md:16px;--radius-sm:10px;
@@ -51,12 +51,12 @@
   --font-display:'Space Grotesk','Tajawal',system-ui,sans-serif;
 }
 html[data-theme="dark"]{
-  --bg:#0A0A0B;--bg-soft:#121011;--surface:#161314;--surface-2:#241F20;
-  --ink:#F7F2F2;--ink-soft:#D8CFCF;--muted:#9C9092;
-  --line:#2A2425;--line-strong:#453C3D;
-  --brand:#E5484D;--accent:#E5484D;--accent-strong:#FF6E73;--accent-soft:#3A1518;
-  --on-accent:#FFFFFF;--success:#34D399;
-  --header-bg:rgba(10,10,11,.88);
+  --bg:#0B1220;--bg-soft:#0F172A;--surface:#111C2E;--surface-2:#1E293B;
+  --ink:#F8FAFC;--ink-soft:#CBD5E1;--muted:#94A3B8;
+  --line:#1E293B;--line-strong:#334155;
+  --brand:#E2E8F0;--accent:#60A5FA;--accent-strong:#93C5FD;--accent-soft:#172554;
+  --on-accent:#0B1220;--success:#34D399;
+  --header-bg:rgba(11,18,32,.88);
   --shadow-1:0 1px 2px rgba(0,0,0,.30);
   --shadow-2:0 24px 52px -28px rgba(0,0,0,.80);
 }
@@ -152,7 +152,7 @@ html[lang="ar"] .btn{font-family:var(--font-ar)}
 .site-footer{background:var(--brand);color:#fff;padding:30px 0}
 .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .footer-brand{display:flex;align-items:center;gap:11px;font-size:.84rem;color:rgba(255,255,255,.90)}
-.footer-brand .brand-mark{width:34px;height:34px;border-radius:10px;background:#fff;color:#1A1214}
+.footer-brand .brand-mark{width:34px;height:34px;border-radius:10px;background:#fff;color:#16324F}
 .footer-brand .brand-mark svg{width:17px;height:17px}
 .footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.8rem}
 .footer-links a{color:rgba(255,255,255,.82);transition:color .2s var(--ease)}
@@ -161,7 +161,7 @@ html[lang="ar"] .btn{font-family:var(--font-ar)}
 .site-footer :focus-visible,.contact :focus-visible{outline-color:#fff}
 html[data-theme="dark"] .site-footer{background:var(--surface);color:var(--ink);border-top:1px solid var(--line-strong)}
 html[data-theme="dark"] .footer-brand{color:var(--ink-soft)}
-html[data-theme="dark"] .footer-brand .brand-mark{background:var(--brand);color:#FFFFFF}
+html[data-theme="dark"] .footer-brand .brand-mark{background:var(--brand);color:#0B1220}
 html[data-theme="dark"] .footer-links a{color:var(--muted)}
 html[data-theme="dark"] .footer-links a:hover{color:var(--accent)}
 html[data-theme="dark"] .footer-note{color:var(--muted)}
@@ -260,7 +260,7 @@ html[data-theme="dark"] .footer-note{color:var(--muted)}
     root.setAttribute('data-theme', next);
     root.style.colorScheme = next;
     var meta = doc.getElementById('themeColor');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#0A0A0B' : '#FAF7F7');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0B1220' : '#FFFFFF');
     if (themeBtn) themeBtn.setAttribute('aria-pressed', String(next === 'dark'));
     if (save) { try { localStorage.setItem('theme', next); } catch (e) {} }
   }

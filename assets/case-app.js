@@ -104,7 +104,7 @@
     root.setAttribute('data-theme', next);
     root.style.colorScheme = next;
     var meta = doc.getElementById('themeColor');
-    if (meta) meta.setAttribute('content', next === 'dark' ? '#0A0A0B' : '#FAF7F7');
+    if (meta) meta.setAttribute('content', next === 'dark' ? '#0B1220' : '#FFFFFF');
     if (save) { try { localStorage.setItem('theme', next); } catch (e) {} }
   }
   function initTheme() {
