@@ -1,5 +1,5 @@
 /* Portfolio service worker — offline after the first visit (cache-first, network updates) */
-const CACHE = 'portfolio-v4';
+const CACHE = 'portfolio-v5';
 const ASSETS = [
   './',
   'index.html',
