@@ -127,7 +127,6 @@
       'footer.tagline': 'مطوّر ويب وصانع منتجات رقمية — أبني أدوات عربية بسيطة تعمل دون حسابات أو تتبّع.',
       'footer.diagrams': 'المخططات',
       'footer.back_top': '↑ أعلى الصفحة',
-      'footer.made_with_care': 'صنع بعناية',
 
       'page404.title': 'الصفحة غير موجودة — اسامة التكتي',
       'page404.h1': '404 — الصفحة غير موجودة',
@@ -256,7 +255,6 @@
       'footer.tagline': 'Web developer &amp; digital product maker — I build simple Arabic tools with no accounts and no tracking.',
       'footer.diagrams': 'Diagrams',
       'footer.back_top': '↑ Back to top',
-      'footer.made_with_care': 'Made with care',
 
       'page404.title': '404 — Page not found — Oussama Ettoukti',
       'page404.h1': '404 — Page not found',
@@ -386,7 +384,6 @@
       'footer.tagline': 'Développeur web et créateur de produits numériques — je crée des outils arabes simples, sans compte ni suivi.',
       'footer.diagrams': 'Diagrammes',
       'footer.back_top': '↑ Haut de page',
-      'footer.made_with_care': 'Fait avec soin',
 
       'page404.title': '404 — Page introuvable — Oussama Ettoukti',
       'page404.h1': '404 — Page introuvable',

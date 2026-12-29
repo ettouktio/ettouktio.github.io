@@ -28,7 +28,6 @@ window.CS_T.en = {
   'footer.tagline': 'Web developer &amp; digital product maker — I build simple Arabic tools with no accounts and no tracking.',
   'footer.diagrams': 'Diagrams',
   'footer.back_top': '↑ Back to top',
-  'footer.made_with_care': 'Made with care',
 
   'cs.back': 'Back to portfolio',
   'cs.contents': 'On this page',

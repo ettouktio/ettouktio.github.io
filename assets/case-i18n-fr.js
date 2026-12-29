@@ -28,7 +28,6 @@ window.CS_T.fr = {
   'footer.tagline': 'Développeur web et créateur de produits numériques — je crée des outils arabes simples, sans compte ni suivi.',
   'footer.diagrams': 'Diagrammes',
   'footer.back_top': '↑ Haut de page',
-  'footer.made_with_care': 'Fait avec soin',
 
   'cs.back': 'Retour au portfolio',
   'cs.contents': 'Sur cette page',
