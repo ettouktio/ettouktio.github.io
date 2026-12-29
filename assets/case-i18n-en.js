@@ -6,6 +6,8 @@ window.CS_T.en = {
   'page.cs.desc': 'Two shipped offline-first products, told through role, constraints, process, alternatives, decisions and outcomes.',
   'page.reel.title': 'Motion showreel — Oussama Ettoukti',
   'page.reel.desc': 'An editable 15-second motion timeline for the Daily Command Center, with a poster and a silent preview.',
+  'page.dg.title': 'UML Diagrams — Oussama Ettoukti',
+  'page.dg.desc': 'Sequence, class and use case diagrams — a professional UML library for modeling and documentation.',
 
   'skip.link': 'Skip to content',
   'nav.aria': 'Main navigation',
@@ -22,6 +24,10 @@ window.CS_T.en = {
   'footer.email': 'Email',
   'footer.daily_center': 'Daily Command Center',
   'footer.workspace': 'Digital Product Workspace',
+  'footer.dhikr': 'Dhikr Counter',
+  'footer.tagline': 'Web developer &amp; digital product maker — I build simple Arabic tools with no accounts and no tracking.',
+  'footer.diagrams': 'Diagrams',
+  'footer.back_top': '↑ Back to top',
   'footer.made_with_care': 'Made with care',
 
   'cs.back': 'Back to portfolio',
@@ -198,5 +204,24 @@ window.CS_T.en = {
   'reel.poster': 'Poster',
   'reel.posterCap': 'Poster frame (SVG, editable).',
   'reel.config': 'Timing lives in the SCENES array in this page; copy and assets stay in the markup.',
-  'reel.back': 'Back to case studies'
+  'reel.back': 'Back to case studies',
+
+  'dg.back': 'Back to work',
+  'dg.kicker': 'UML · Modeling · Documentation',
+  'dg.title': 'Diagrams that document the system before it is built',
+  'dg.lede': 'A professional UML library covering the three diagrams every project needs: sequence diagrams for behaviour, class diagrams for structure, and use case diagrams for user needs.',
+  'dg.seq_title': 'Sequence diagram',
+  'dg.seq_desc': 'How a request travels through the system: lifelines, ordered messages, an asynchronous save and a reply.',
+  'dg.seq_cap': 'Adding a daily entry: the interface validates the payload, the store saves it and confirms back.',
+  'dg.seq_alt': 'Sequence diagram: an add-entry request flows from User to Interface to Store and back',
+  'dg.cls_title': 'Class diagram',
+  'dg.cls_desc': 'The static structure: classes with attributes and operations, associations, multiplicity and inheritance.',
+  'dg.cls_cap': 'User and Entry inherit from Model; User composes one-to-many Entry.',
+  'dg.cls_alt': 'Class diagram: User and Entry inherit from Model, User composes many Entries',
+  'dg.uc_title': 'Use case diagram',
+  'dg.uc_desc': 'What users need from the system: actors, a system boundary and generalisation between use cases.',
+  'dg.uc_cap': 'The daily loop of a member, with an admin actor that inherits the member role.',
+  'dg.uc_alt': 'Use case diagram: a member logs entries, tracks habits and reads stats; an admin inherits the member role',
+  'dg.legend': 'Legend',
+  'dg.note': 'Drawn as inline SVG on design tokens, so the diagrams follow the light and dark themes — no image files, no server.'
 };

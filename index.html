@@ -304,6 +304,17 @@ body.menu-open .site-header{-webkit-backdrop-filter:none;backdrop-filter:none}
   content:"";width:8px;height:8px;border-radius:50%;
   background:var(--success);
 }
+/* full name between badge and title: Arabic + English */
+.hero-name{
+  display:flex;justify-content:center;align-items:center;gap:12px;
+  margin:18px 0 -10px;color:var(--muted);
+}
+.hero-name .ar{font-family:var(--font-ar);font-weight:700;font-size:.98rem;color:var(--ink-soft)}
+.hero-name .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+.hero-name .en{
+  font-family:var(--font-display);font-weight:600;font-size:.74rem;
+  letter-spacing:.16em;text-transform:uppercase;
+}
 .hero-title{
   font-size:clamp(2.3rem,5.4vw,4.3rem);line-height:1.18;
   margin:24px 0 20px;color:var(--ink);
@@ -493,24 +504,48 @@ html[data-theme="dark"] .enquiry-note{color:var(--muted)}
 .enquiry .btn-primary:hover{background:#EFF6FF;color:#16324F}
 
 /* ===== Footer ===== */
-.site-footer{background:var(--brand);color:#FFFFFF;padding:34px 0;margin-top:0}
-.footer-inner{
-  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+.site-footer{background:var(--brand);color:#FFFFFF;padding:40px 0 26px;margin-top:0;border-top:2px solid var(--accent)}
+.footer-main{
+  display:flex;align-items:center;justify-content:space-between;gap:20px 30px;flex-wrap:wrap;
+  padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.16);
 }
-.footer-brand{display:flex;align-items:center;gap:11px;font-size:.84rem;color:rgba(255,255,255,.90)}
-.footer-brand .brand-mark{width:34px;height:34px;border-radius:10px;background:#FFFFFF;color:#16324F}
-.footer-brand .brand-mark svg{width:17px;height:17px}
-.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.8rem}
-.footer-links a{color:rgba(255,255,255,.82);transition:color .2s var(--ease)}
-.footer-links a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px}
-.footer-note{font-family:var(--font-display);font-size:.7rem;letter-spacing:.06em;color:rgba(255,255,255,.72)}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand .brand-mark{width:38px;height:38px;border-radius:11px;background:#FFFFFF;color:#16324F;display:grid;place-items:center;flex:0 0 auto}
+.footer-brand .brand-mark svg{width:18px;height:18px;stroke:currentColor}
+.footer-id{display:flex;flex-direction:column;line-height:1.35}
+.footer-id strong{font-family:var(--font-ar);font-weight:800;font-size:.98rem;color:#FFFFFF}
+.footer-id small{
+  font-family:var(--font-display);font-size:.6rem;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(255,255,255,.66);white-space:nowrap;
+}
+.footer-tag{flex:1 1 230px;max-width:40ch;margin:0;font-size:.8rem;line-height:1.7;color:rgba(255,255,255,.70)}
+.footer-links{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem}
+.footer-links a{
+  padding:6px 13px;border:1px solid rgba(255,255,255,.24);border-radius:999px;
+  color:rgba(255,255,255,.86);
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+}
+.footer-links a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#FFFFFF}
+.footer-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding-top:16px}
+.footer-copy{font-size:.76rem;color:rgba(255,255,255,.80)}
+.footer-note{font-family:var(--font-display);font-size:.7rem;letter-spacing:.06em;color:rgba(255,255,255,.66)}
+.footer-top{
+  font-size:.72rem;font-weight:700;color:rgba(255,255,255,.85);
+  padding:6px 15px;border:1px solid rgba(255,255,255,.32);border-radius:999px;
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+}
+.footer-top:hover{background:rgba(255,255,255,.12);border-color:#FFFFFF;color:#FFFFFF}
 .site-footer :focus-visible{outline-color:#FFFFFF}
-html[data-theme="dark"] .site-footer{background:var(--surface);color:var(--ink);border-top:1px solid var(--line-strong)}
-html[data-theme="dark"] .footer-brand{color:var(--ink-soft)}
+html[data-theme="dark"] .site-footer{background:var(--surface);color:var(--ink);border-top:2px solid var(--accent)}
+html[data-theme="dark"] .footer-main{border-bottom-color:var(--line-strong)}
+html[data-theme="dark"] .footer-id strong{color:var(--ink)}
+html[data-theme="dark"] .footer-id small,html[data-theme="dark"] .footer-tag{color:var(--muted)}
 html[data-theme="dark"] .footer-brand .brand-mark{background:var(--brand);color:#0B1220}
-html[data-theme="dark"] .footer-links a{color:var(--muted)}
-html[data-theme="dark"] .footer-links a:hover{color:var(--accent)}
-html[data-theme="dark"] .footer-note{color:var(--muted)}
+html[data-theme="dark"] .footer-links a{color:var(--ink-soft);border-color:var(--line-strong)}
+html[data-theme="dark"] .footer-links a:hover{background:var(--surface-2);border-color:var(--accent);color:var(--accent)}
+html[data-theme="dark"] .footer-copy,html[data-theme="dark"] .footer-note{color:var(--muted)}
+html[data-theme="dark"] .footer-top{color:var(--ink-soft);border-color:var(--line-strong)}
+html[data-theme="dark"] .footer-top:hover{background:var(--surface-2);border-color:var(--accent);color:var(--accent)}
 html[data-theme="dark"] .site-footer :focus-visible{outline-color:var(--accent)}
 
 /* ===== Reveal on scroll (JS-only; fully visible without JS) ===== */
@@ -518,6 +553,7 @@ html[data-theme="dark"] .site-footer :focus-visible{outline-color:var(--accent)}
 .js .reveal.in{opacity:1;transform:none}
 .js .reveal.d1{transition-delay:.07s}
 .js .reveal.d2{transition-delay:.14s}
+.js .reveal.d3{transition-delay:.21s}
 </style>
 
 <style>
@@ -564,8 +600,10 @@ html[data-theme="dark"] .site-footer :focus-visible{outline-color:var(--accent)}
   .work-grid{grid-template-columns:1fr}
   .method-grid{grid-template-columns:1fr}
   .service-grid{grid-template-columns:1fr 1fr}
-  .footer-inner{justify-content:center;text-align:center}
+  .footer-main{justify-content:center;text-align:center}
   .footer-brand{justify-content:center}
+  .footer-tag{flex:1 1 100%;max-width:none;text-align:center}
+  .footer-links{width:100%;justify-content:center}
 }
 @media (max-width: 680px){
   .wrap,.header-inner{width:calc(100% - 32px)}
@@ -576,8 +614,8 @@ html[data-theme="dark"] .site-footer :focus-visible{outline-color:var(--accent)}
   .hero-stats li{min-width:100px;padding-inline:14px}
   .service-grid{grid-template-columns:1fr}
   .contact-panel{border-radius:22px}
-  .footer-links{gap:16px;justify-content:center}
-  .footer-note{width:100%;text-align:center}
+  .footer-bar{justify-content:center;text-align:center}
+  .footer-copy{width:100%;text-align:center}
   .card-body{padding:22px}
 }
 @media (max-width: 520px){
@@ -710,6 +748,11 @@ html[data-theme="dark"] .site-footer{border-top:2px solid var(--accent)}
     <div class="wrap">
       <div class="hero-copy">
         <span class="hero-badge" data-i18n="hero.available">متاح للمشاريع الجديدة</span>
+        <p class="hero-name">
+          <span class="ar" lang="ar">اسامة التكتي</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="en" lang="en" dir="ltr">Oussama Ettoukti</span>
+        </p>
         <h1 class="hero-title" id="heroTitle" data-i18n="hero.title">أبني <span class="accent">أنظمة ويب هادئة</span><br>تعمل دون اتصال</h1>
         <p class="hero-lead" data-i18n="hero.lead">مطوّر ويب وصانع منتجات رقمية. أحوّل الأفكار اليومية إلى <b>أدوات عربية بسيطة وسريعة</b> تعمل في المتصفح — دون حسابات، ودون تتبّع، وبياناتك تبقى على جهازك.</p>
         <div class="hero-cta">
@@ -724,7 +767,7 @@ html[data-theme="dark"] .site-footer{border-top:2px solid var(--accent)}
           </a>
         </div>
         <ul class="hero-stats">
-          <li><span class="num">3</span><span class="lbl" data-i18n="hero.stat_products">منتجات مباشرة</span></li>
+          <li><span class="num">4</span><span class="lbl" data-i18n="hero.stat_products">مشاريع منشورة</span></li>
           <li><span class="num">100%</span><span class="lbl" data-i18n="hero.stat_offline">بدون خادم</span></li>
           <li><span class="num">0</span><span class="lbl" data-i18n="hero.stat_tracking">تتبّع</span></li>
         </ul>
@@ -770,7 +813,7 @@ html[data-theme="dark"] .site-footer{border-top:2px solid var(--accent)}
       <div class="section-header reveal">
         <span class="eyebrow" data-i18n="work.label">SELECTED WORK</span>
         <h2 class="section-title" id="workTitle" data-i18n="work.title">أعمال مختارة</h2>
-        <p class="section-desc" data-i18n="work.desc">ثلاثة منتجات مبنيّة بالكامل من الفكرة إلى الإطلاق — تصميم، تطوير، توثيق، ونشر.</p>
+        <p class="section-desc" data-i18n="work.desc">أربعة مشاريع مبنيّة بالكامل — ثلاثة منتجات من الفكرة إلى الإطلاق، ومكتبة مخططات UML للتوثيق والنمذجة.</p>
       </div>
 
       <div class="work-grid">
@@ -853,6 +896,32 @@ html[data-theme="dark"] .site-footer{border-top:2px solid var(--accent)}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
               </a>
               <a class="btn btn-ghost btn-sm" href="https://github.com/ettouktio/dhikr-counter" target="_blank" rel="noopener" data-i18n="work.source_code">الكود على GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal d3">
+          <div class="card-media">
+            <img src="assets/uml-diagrams.svg" alt="مكتبة مخططات UML: تسلسل وكلاس وحالة الاستخدام" data-i18n-alt="work.p4_alt" width="1200" height="630" loading="lazy">
+          </div>
+          <div class="card-body">
+            <span class="tag-kicker" data-i18n="work.kicker4">UML · MODELING · DOCUMENTATION</span>
+            <h3 data-i18n="work.p4_title">مخططات UML <span class="title-alt">Sequence · Class · Use Case</span></h3>
+            <p class="card-desc" data-i18n="work.p4_desc">مكتبة مخططات UML احترافية توثّق الأنظمة قبل كتابة سطر واحد من الكود: مخططات التسلسل لسلوك التدفق، ومخططات الكلاس لبناء البيانات والعلاقات، ومخططات حالة الاستخدام لاحتياجات المستخدم.</p>
+            <ul class="checks">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.2 5.2L20 7"/></svg><span data-i18n="work.p4_f1">مخطط تسلسل بخطوط حياة ورسائل متسلسلة وردود غير متزامنة</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.2 5.2L20 7"/></svg><span data-i18n="work.p4_f2">مخطط كلاس بخصائص وعمليات وعلاقات الارتباط والوراثة</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.2 5.2L20 7"/></svg><span data-i18n="work.p4_f3">مخطط حالة استخدام بفاعلين ونطاق نظام ومحددات عامة</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5.2 5.2L20 7"/></svg><span data-i18n="work.p4_f4">SVG خفيف بواجهة تتكيف مع الوضع الفاتح والداكن — بلا خادم</span></li>
+            </ul>
+            <ul class="tech-tags">
+              <li>UML</li><li>Sequence</li><li>Class</li><li>Use Case</li><li>SVG</li>
+            </ul>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="diagrams.html">
+                <span data-i18n="work.view_diagrams">استعرض المخططات</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
             </div>
           </div>
         </article>
@@ -991,21 +1060,33 @@ html[data-theme="dark"] .site-footer{border-top:2px solid var(--accent)}
 </main>
 
 <footer class="site-footer" role="contentinfo">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-      </span>
-      <span>© <span id="year">2026</span> Oussama Ettoukti</span>
+  <div class="wrap">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        <span class="footer-id">
+          <strong>اسامة التكتي</strong>
+          <small>Oussama Ettoukti</small>
+        </span>
+      </div>
+      <p class="footer-tag" data-i18n="footer.tagline">مطوّر ويب وصانع منتجات رقمية — أبني أدوات عربية بسيطة تعمل دون حسابات أو تتبّع.</p>
+      <nav class="footer-links" aria-label="روابط التذييل" data-i18n-aria="footer.aria">
+        <a href="case-studies.html" data-i18n="nav.cases">دراسات الحالة</a>
+        <a href="diagrams.html" data-i18n="footer.diagrams">المخططات</a>
+        <a href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener" data-i18n="footer.daily_center">مركز اليومية</a>
+        <a href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener" data-i18n="footer.workspace">مساحة العمل الرقمية</a>
+        <a href="https://ettouktio.github.io/dhikr-counter/" target="_blank" rel="noopener" data-i18n="footer.dhikr">عدّاد الأذكار</a>
+        <a href="https://github.com/ettouktio" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:ettouktio@gmail.com?subject=New%20Project" data-i18n="footer.email">البريد الإلكتروني</a>
+      </nav>
     </div>
-    <nav class="footer-links" aria-label="روابط التذييل" data-i18n-aria="footer.aria">
-      <a href="https://github.com/ettouktio" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:ettouktio@gmail.com?subject=New%20Project" data-i18n="footer.email">البريد الإلكتروني</a>
-      <a href="https://ettouktio.github.io/oussama-daily-command-center/" target="_blank" rel="noopener" data-i18n="footer.daily_center">مركز اليومية</a>
-      <a href="https://ettouktio.github.io/digital-product-workspace/" target="_blank" rel="noopener" data-i18n="footer.workspace">مساحة العمل الرقمية</a>
-      <a href="https://ettouktio.github.io/dhikr-counter/" target="_blank" rel="noopener" data-i18n="footer.dhikr">عدّاد الأذكار</a>
-    </nav>
-    <span class="footer-note" data-i18n="footer.made_with_care">صنع بعناية</span>
+    <div class="footer-bar">
+      <span class="footer-copy">© <span id="year">2026</span> <bdi>اسامة التكتي</bdi> · <bdi dir="ltr">Oussama Ettoukti</bdi></span>
+      <span class="footer-note" data-i18n="footer.made_with_care">صنع بعناية</span>
+      <a class="footer-top" href="#main" data-i18n="footer.back_top">↑ أعلى الصفحة</a>
+    </div>
   </div>
 </footer>
 

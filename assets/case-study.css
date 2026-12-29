@@ -505,23 +505,66 @@ table.timeline td:first-child{font-weight:700;color:var(--ink);white-space:nowra
 table.timeline .num{font-family:var(--font-display);font-variant-numeric:tabular-nums;color:var(--ink-soft);white-space:nowrap}
 table.timeline td p{font-size:.84rem;color:var(--muted);margin-top:4px}
 
+/* ===== Diagrams gallery ===== */
+.dg-grid{display:grid;gap:22px}
+.dg-card{
+  margin:0;min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:clamp(16px,2.6vw,28px);box-shadow:var(--shadow-2);
+}
+.dg-card .cs-h2{margin-bottom:6px}
+.dg-desc{margin:0;color:var(--muted);font-size:.93rem;line-height:1.8;max-width:78ch}
+.dg-frame{
+  margin-top:16px;background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:var(--radius-md);padding:14px;overflow-x:auto;
+}
+.dg-frame svg{display:block;width:100%;min-width:560px;height:auto}
+.dg-frame svg text{font-family:var(--font-ui)}
+.dg-card figcaption{margin-top:14px;font-size:.86rem;line-height:1.75;color:var(--muted)}
+.dg-terms{letter-spacing:.02em;unicode-bidi:isolate}
+
 /* ===== Footer ===== */
-.site-footer{background:var(--brand);color:#FFFFFF;padding:34px 0;margin-top:clamp(40px,6vw,72px)}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-brand{display:flex;align-items:center;gap:11px;font-size:.84rem;color:rgba(255,255,255,.90)}
-.footer-brand .brand-mark{width:34px;height:34px;border-radius:10px;background:#FFFFFF;color:#16324F}
-.footer-brand .brand-mark svg{width:17px;height:17px}
-.footer-links{display:flex;gap:20px;flex-wrap:wrap;font-size:.8rem}
-.footer-links a{color:rgba(255,255,255,.82);transition:color .2s var(--ease)}
-.footer-links a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px}
-.footer-note{font-family:var(--font-display);font-size:.7rem;letter-spacing:.06em;color:rgba(255,255,255,.72)}
+.site-footer{background:var(--brand);color:#FFFFFF;padding:40px 0 26px;margin-top:clamp(40px,6vw,72px);border-top:2px solid var(--accent)}
+.footer-main{
+  display:flex;align-items:center;justify-content:space-between;gap:20px 30px;flex-wrap:wrap;
+  padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.16);
+}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-brand .brand-mark{width:38px;height:38px;border-radius:11px;background:#FFFFFF;color:#16324F;display:grid;place-items:center;flex:0 0 auto}
+.footer-brand .brand-mark svg{width:18px;height:18px;stroke:currentColor}
+.footer-id{display:flex;flex-direction:column;line-height:1.35}
+.footer-id strong{font-family:var(--font-ar);font-weight:800;font-size:.98rem;color:#FFFFFF}
+.footer-id small{
+  font-family:var(--font-display);font-size:.6rem;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(255,255,255,.66);white-space:nowrap;
+}
+.footer-tag{flex:1 1 230px;max-width:40ch;margin:0;font-size:.8rem;line-height:1.7;color:rgba(255,255,255,.70)}
+.footer-links{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem}
+.footer-links a{
+  padding:6px 13px;border:1px solid rgba(255,255,255,.24);border-radius:999px;
+  color:rgba(255,255,255,.86);
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+}
+.footer-links a:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#FFFFFF}
+.footer-bar{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding-top:16px}
+.footer-copy{font-size:.76rem;color:rgba(255,255,255,.80)}
+.footer-note{font-family:var(--font-display);font-size:.7rem;letter-spacing:.06em;color:rgba(255,255,255,.66)}
+.footer-top{
+  font-size:.72rem;font-weight:700;color:rgba(255,255,255,.85);
+  padding:6px 15px;border:1px solid rgba(255,255,255,.32);border-radius:999px;
+  transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
+}
+.footer-top:hover{background:rgba(255,255,255,.12);border-color:#FFFFFF;color:#FFFFFF}
 .site-footer :focus-visible{outline-color:#FFFFFF}
-html[data-theme="dark"] .site-footer{background:var(--surface);color:var(--ink);border-top:1px solid var(--line-strong)}
-html[data-theme="dark"] .footer-brand{color:var(--ink-soft)}
+html[data-theme="dark"] .site-footer{background:var(--surface);color:var(--ink);border-top:2px solid var(--accent)}
+html[data-theme="dark"] .footer-main{border-bottom-color:var(--line-strong)}
+html[data-theme="dark"] .footer-id strong{color:var(--ink)}
+html[data-theme="dark"] .footer-id small,html[data-theme="dark"] .footer-tag{color:var(--muted)}
 html[data-theme="dark"] .footer-brand .brand-mark{background:var(--brand);color:#0B1220}
-html[data-theme="dark"] .footer-links a{color:var(--muted)}
-html[data-theme="dark"] .footer-links a:hover{color:var(--accent)}
-html[data-theme="dark"] .footer-note{color:var(--muted)}
+html[data-theme="dark"] .footer-links a{color:var(--ink-soft);border-color:var(--line-strong)}
+html[data-theme="dark"] .footer-links a:hover{background:var(--surface-2);border-color:var(--accent);color:var(--accent)}
+html[data-theme="dark"] .footer-copy,html[data-theme="dark"] .footer-note{color:var(--muted)}
+html[data-theme="dark"] .footer-top{color:var(--ink-soft);border-color:var(--line-strong)}
+html[data-theme="dark"] .footer-top:hover{background:var(--surface-2);border-color:var(--accent);color:var(--accent)}
 html[data-theme="dark"] .site-footer :focus-visible{outline-color:var(--accent)}
 
 /* ===== Reveal (JS-only; visible without JS) ===== */
@@ -569,8 +612,10 @@ html[data-theme="dark"] .site-footer :focus-visible{outline-color:var(--accent)}
   .js .nav-lang{display:flex;align-self:flex-start;margin-top:16px;padding:4px}
   .js .nav-lang .lang-btn{padding:11px 18px;font-size:.8rem}
   .cs-grid2,.cs-grid3{grid-template-columns:1fr}
-  .footer-inner{justify-content:center;text-align:center}
+  .footer-main{justify-content:center;text-align:center}
   .footer-brand{justify-content:center}
+  .footer-tag{flex:1 1 100%;max-width:none;text-align:center}
+  .footer-links{width:100%;justify-content:center}
 }
 @media (max-width: 680px){
   .wrap,.header-inner{width:calc(100% - 32px)}
@@ -580,8 +625,8 @@ html[data-theme="dark"] .site-footer :focus-visible{outline-color:var(--accent)}
   .cs-cta{padding:18px}
   .reel-controls{gap:8px}
   .reel-time{width:100%;order:4}
-  .footer-links{gap:16px;justify-content:center}
-  .footer-note{width:100%;text-align:center}
+  .footer-bar{justify-content:center;text-align:center}
+  .footer-copy{width:100%;text-align:center}
 }
 @media (max-width: 520px){
   .brand-text strong{font-size:.95rem}

@@ -6,6 +6,8 @@ window.CS_T.fr = {
   'page.cs.desc': 'Deux produits hors ligne livrés, racontés par le rôle, les contraintes, le processus, les alternatives, les décisions et les résultats.',
   'page.reel.title': 'Showreel animé — Oussama Ettoukti',
   'page.reel.desc': 'Une timeline animée de 15 secondes pour le Daily Command Center, avec une affiche et un aperçu silencieux.',
+  'page.dg.title': 'Diagrammes UML — Oussama Ettoukti',
+  'page.dg.desc': 'Diagrammes de séquence, de classes et de cas d’utilisation — une bibliothèque UML professionnelle pour la modélisation et la documentation.',
 
   'skip.link': 'Aller au contenu',
   'nav.aria': 'Navigation principale',
@@ -22,6 +24,10 @@ window.CS_T.fr = {
   'footer.email': 'E-mail',
   'footer.daily_center': 'Daily Command Center',
   'footer.workspace': 'Digital Product Workspace',
+  'footer.dhikr': 'Dhikr Counter',
+  'footer.tagline': 'Développeur web et créateur de produits numériques — je crée des outils arabes simples, sans compte ni suivi.',
+  'footer.diagrams': 'Diagrammes',
+  'footer.back_top': '↑ Haut de page',
   'footer.made_with_care': 'Fait avec soin',
 
   'cs.back': 'Retour au portfolio',
@@ -198,5 +204,24 @@ window.CS_T.fr = {
   'reel.poster': 'Affiche',
   'reel.posterCap': 'Image d’affiche (SVG, éditable).',
   'reel.config': 'Le timing vit dans le tableau SCENES de cette page ; les textes et assets restent dans le markup.',
-  'reel.back': 'Retour aux études de cas'
+  'reel.back': 'Retour aux études de cas',
+
+  'dg.back': 'Retour aux travaux',
+  'dg.kicker': 'UML · Modélisation · Documentation',
+  'dg.title': 'Des diagrammes qui documentent le système avant de le construire',
+  'dg.lede': 'Une bibliothèque UML professionnelle avec les trois diagrammes dont chaque projet a besoin : séquence pour le comportement, classes pour la structure et cas d’utilisation pour les besoins.',
+  'dg.seq_title': 'Diagramme de séquence',
+  'dg.seq_desc': 'Comment une requête traverse le système : lignes de vie, messages ordonnés, enregistrement asynchrone et réponse.',
+  'dg.seq_cap': 'Ajouter une entrée quotidienne : l’interface valide le contenu, le magasin l’enregistre et confirme.',
+  'dg.seq_alt': 'Diagramme de séquence : une requête d’ajout passe de User à Interface puis Store et revient',
+  'dg.cls_title': 'Diagramme de classes',
+  'dg.cls_desc': 'La structure statique : classes avec attributs et opérations, associations, multiplicité et héritage.',
+  'dg.cls_cap': 'User et Entry héritent de Model ; User compose un Entry à un plusieurs.',
+  'dg.cls_alt': 'Diagramme de classes : User et Entry héritent de Model, User compose plusieurs Entry',
+  'dg.uc_title': 'Diagramme de cas d’utilisation',
+  'dg.uc_desc': 'Ce dont les utilisateurs ont besoin : acteurs, frontière du système et généralisation entre cas d’utilisation.',
+  'dg.uc_cap': 'La boucle quotidienne d’un membre, avec un acteur admin qui hérite du rôle membre.',
+  'dg.uc_alt': 'Diagramme de cas d’utilisation : un membre enregistre des entrées, suit ses habitudes et lit les statistiques ; un admin hérite du rôle membre',
+  'dg.legend': 'Légende',
+  'dg.note': 'Dessinés en SVG inline sur les jetons de design, les diagrammes suivent les thèmes clair et sombre — aucun fichier image, aucun serveur.'
 };
