@@ -1,5 +1,5 @@
 /* Portfolio service worker — offline after the first visit (cache-first, network updates) */
-const CACHE = 'portfolio-v10';
+const CACHE = 'portfolio-v11';
 const ASSETS = [
   './',
   'index.html',
@@ -26,6 +26,8 @@ const ASSETS = [
   'assets/digital-product-workspace-card.png',
   'assets/digital-product-workspace-detail.png',
   'assets/dhikr-counter.png',
+  'assets/dhikr-counter-detail.png',
+  'assets/uml-diagrams-detail.png',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
   'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap'
